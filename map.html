@@ -21,7 +21,7 @@
   --chip:#1e2c37;--shadow:0 14px 40px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,input{font:inherit}
@@ -878,7 +878,7 @@ rehoboam:{story:"בנו של שלמה. בשכם ביקש העם להקל את ה
  places:["שכם, ההכתרה והמרד","ירושלים","מצרים, שישק"],
  archStatus:"ממצא קשור, בלי שמו",
  arch:"כתובת הניצחון של שושנק הראשון, שישק, בכרנכ, כ-925 לפנה״ס, מונה כ-155 שמות מקומות בארץ. המקרא ממקם את מסע שישק לירושלים בשנה החמישית לרחבעם, אבל ירושלים עצמה אינה נזכרת ברשימת כרנכ, וגם רחבעם אינו נזכר בה.",
- archLinks:[["כתובת הניצחון בכרנכ, ויקיפדיה העברית","https://he.wikipedia.org/wiki/%D7%9B%D7%AA%D7%95%D7%91%D7%AA_%D7%94%D7%A0%D7%99%D7%A6%D7%97%D7%95%D7%9F_%D7%91%D7%9B%D7%A8%D7%A0%D7%9A_(%D7%A9%D7%95%D7%A9%D7%A0%D7%A7)"]]},
+ archLinks:[["כתובת הניצחון בכרנכ, ויקיפדיה העברית","https://he.wikipedia.org/wiki/%D7%9B%D7%AA%D7%95%D7%91%D7%AA_%D7%94%D7%A0%D7%99%D7%A6%D7%97%D7%95%D7%9F_%D7%91%D7%9B%D7%A8%D7%A0%D7%9B_(%D7%A9%D7%95%D7%A9%D7%A0%D7%A7)"]]},
 abijam:{story:"בנו של רחבעם, מלך שלוש שנים והלך בכל חטאות אביו. המלחמה עם ירבעם מלך ישראל נמשכה בימיו. דברי הימים מרחיב עליו: נאום גדול וניצחון בהר צמרים, שבו הוא טוען לברית ה׳ עם דוד מול עגלי ירבעם.",
  decision:"המשך דרך אביו והמלחמה עם ישראל.",
  consequence:"מלוכה קצרה ולא בולטת, הזכורה בעיקר בזכות נאום הר צמרים והניצחון שבדברי הימים.",
@@ -1599,7 +1599,7 @@ function israelHtml(id){
 function goPlaces(id){
   selectPlaceKing(id);
   closePanel();
-  document.getElementById("places").scrollIntoView({behavior:scrollBehavior(),block:"start"});
+  document.getElementById("places").scrollIntoView({behavior:"auto",block:"start"});
 }
 function placeRowHtml(placeId,ctx,num){
   var pl=PLACES[placeId];
@@ -1780,21 +1780,25 @@ function chapterChips(book,chapters){
     return '<a target="_blank" rel="noopener" href="'+link929(book,ch)+'">מלכים '+(book===1?"א":"ב")+' פרק '+heNum(ch)+'</a>';
   }).join("")+'</div>';
 }
-function scrollBehavior(){
-  return (window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth";
-}
 function openPanel(){
   var panel=document.getElementById("panel");
   panel.classList.add("open");
   panel.scrollTop=0;
   /* On desktop the card sits beside the map at the top of the page, so a
-     button far below it (places map, quiz, events) must scroll back up to
-     the card, otherwise the click looks like it did nothing. When the card
-     is already on screen (clicking kings in the map) leave the page put. */
+     button far below it (places map, quiz, events) must jump back up to
+     the card, otherwise the click looks like it did nothing. The jump is
+     instant, not a long smooth glide: a glide over thousands of pixels
+     takes over a second, reads as "nothing happened", and any wheel or
+     touch cancels it halfway. Only leave the page put when the top of
+     the card, heading included, is already on screen, as it is when
+     clicking kings in the map beside the sticky card. Checking the
+     card's bottom edge instead left a dead zone where only the lower
+     part of the card showed at the top of the screen and no jump
+     happened at all. */
   if(window.innerWidth>900){
     var r=panel.getBoundingClientRect();
-    if(r.bottom<140||r.top>window.innerHeight-160){
-      document.querySelector(".layout").scrollIntoView({behavior:scrollBehavior(),block:"start"});
+    if(r.top<70||r.top>window.innerHeight-220){
+      document.querySelector(".layout").scrollIntoView({behavior:"auto",block:"start"});
     }
   }
 }
@@ -2011,10 +2015,12 @@ function newQuestion(){
       document.getElementById("score").textContent=score;
       document.getElementById("asked").textContent=asked;
       var fb=document.getElementById("quizFeedback");
+      var kingId=quizAnswer.king;
       var link=document.createElement("button");
+      link.type="button";
       link.className="tool-btn"; link.style.marginInlineStart="10px";
-      link.textContent="לכרטיס של "+byId[quizAnswer.king].name;
-      link.onclick=function(){selectKing(quizAnswer.king,true)};
+      link.textContent="לכרטיס של "+byId[kingId].name;
+      link.onclick=function(){selectKing(kingId,true)};
       fb.appendChild(link);
       document.getElementById("nextQ").style.display="inline-block";
     };
@@ -2024,7 +2030,7 @@ function newQuestion(){
 document.getElementById("quizBtn").onclick=function(){
   var q=document.getElementById("quiz");
   q.classList.toggle("open");
-  if(q.classList.contains("open")){newQuestion();q.scrollIntoView({behavior:scrollBehavior(),block:"start"})}
+  if(q.classList.contains("open")){newQuestion();q.scrollIntoView({behavior:"auto",block:"start"})}
 };
 document.getElementById("nextQ").onclick=newQuestion;
 
@@ -2033,7 +2039,7 @@ function openCreator(targetId){
   panel.hidden=false;
   document.getElementById("creatorBtn").setAttribute("aria-expanded","true");
   var t=targetId?document.getElementById(targetId):panel;
-  if(t)t.scrollIntoView({behavior:scrollBehavior(),block:"start"});
+  if(t)t.scrollIntoView({behavior:"auto",block:"start"});
 }
 document.getElementById("creatorBtn").onclick=function(){
   var panel=document.getElementById("creatorPanel");
