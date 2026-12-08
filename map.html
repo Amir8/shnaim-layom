@@ -11,149 +11,173 @@
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3ead8; --bg2:#eadfc6; --paper:#fffaf0; --ink:#1d2a33; --muted:#5d6a70;
-  --line:#d8c9a6; --judah:#1f8aa5; --judah2:#146b84; --israel:#3d9b6c; --gold:#b9822e;
-  --coral:#e0654f; --panel:#fffdf7; --chip:#f7efdb; --shadow:0 18px 45px rgba(73,52,18,.18);
-  --good:#2e7d4f; --bad:#a33b32; --mixed:#9a6b1f;
+  --bg:#eef1f4; --paper:#ffffff; --ink:#16232e; --muted:#5b6b76; --line:#d9e1e7;
+  --judah:#0e7c9c; --judah-deep:#0a5d77; --israel:#2e8b62; --gold:#b07d2b; --coral:#cf5340;
+  --chip:#f2f5f7; --shadow:0 14px 40px rgba(22,35,46,.10); --good:#237a4b; --bad:#a33b32; --mixed:#8f6414;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#121a1f;--bg2:#0d1418;--paper:#1a252c;--ink:#f1e8d2;--muted:#b8b09c;--line:#3a454c;
-  --panel:#1c282f;--chip:#24333b;--shadow:0 18px 45px rgba(0,0,0,.45)}
+  :root{--bg:#0e151b;--paper:#17222b;--ink:#eef3f6;--muted:#a7b5bf;--line:#2b3a45;
+  --chip:#1e2c37;--shadow:0 14px 40px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Heebo,system-ui,sans-serif;color:var(--ink);
-  background:
-   radial-gradient(900px 500px at 85% -5%,rgba(185,130,46,.22),transparent 60%),
-   radial-gradient(800px 600px at 0% 20%,rgba(31,138,165,.16),transparent 60%),
-   linear-gradient(180deg,var(--bg),var(--bg2));
+body{margin:0;font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-button,input,select{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 56px}
-.hero{padding:26px 4px 14px;text-align:center}
-.hero .kicker{font-weight:700;color:var(--gold);letter-spacing:.02em}
-h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(38px,7vw,72px);line-height:1.05;margin:8px 0 10px}
-.hero p{max-width:780px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.65}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 16px;box-shadow:0 6px 18px rgba(73,52,18,.08)}
-.stat b{font-size:22px;display:block;line-height:1.1}
-.stat span{font-size:13px;color:var(--muted)}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 16px 56px}
+
+/* Header: short, then straight to the map */
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;padding:10px 2px 16px}
+.hero .kicker{font-weight:700;color:var(--gold);font-size:14px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:4px 0 6px}
+.hero p{max-width:640px;margin:0;color:var(--muted);font-size:17px;line-height:1.65}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 15px;text-align:center}
+.stat b{font-size:21px;display:block;line-height:1.15}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* Toolbar */
 .toolbar{position:sticky;top:8px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
-  background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:18px;padding:10px;margin:18px 0;box-shadow:var(--shadow)}
-.toolbar input[type=search]{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:12px;
-  padding:8px 14px;background:var(--paper);color:var(--ink)}
-.seg{display:flex;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:4px}
-.seg button{border:0;background:transparent;color:var(--ink);border-radius:9px;padding:8px 14px;min-height:38px;font-weight:600}
+  background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:16px;padding:9px;margin-bottom:14px;box-shadow:var(--shadow)}
+.toolbar input[type=search]{flex:1 1 190px;min-height:44px;border:1px solid var(--line);border-radius:11px;
+  padding:8px 14px;background:var(--chip);color:var(--ink)}
+.seg{display:flex;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:11px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;min-height:36px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .tool-btn{min-height:44px;border:1px solid var(--line);background:var(--chip);color:var(--ink);
-  border-radius:12px;padding:8px 16px;font-weight:700}
+  border-radius:11px;padding:8px 16px;font-weight:700}
 .tool-btn.primary{background:var(--gold);border-color:var(--gold);color:#fff}
-.progress{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.progress .bar{width:110px;height:9px;border-radius:99px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
-.progress .fill{height:100%;width:0;background:var(--good);transition:width .35s}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.95fr);gap:18px;align-items:start}
-.map-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:16px 12px 20px;box-shadow:var(--shadow)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13.5px;color:var(--muted);margin:2px 0 12px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px}
-.solomon{width:100%;border:0;border-radius:14px;padding:12px;color:#fff;font-weight:800;font-size:19px;
-  background:linear-gradient(90deg,var(--judah2),var(--judah) 55%,var(--israel));min-height:52px}
-.solomon small{display:block;font-weight:500;font-size:13px;opacity:.92}
+.progress{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted)}
+.progress .bar{width:104px;height:8px;border-radius:99px;background:var(--chip);border:1px solid var(--line);overflow:hidden;display:inline-block}
+.progress .fill{display:block;height:100%;width:0;background:var(--good);transition:width .35s}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(350px,.95fr);gap:16px;align-items:start}
+.map-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 16px 20px;box-shadow:var(--shadow)}
+.map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.map-head h2{font-family:"Frank Ruhl Libre",serif;font-size:24px;margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px}
+
+/* Time explorer */
+.timebox{border:1px solid var(--line);background:var(--chip);border-radius:16px;padding:14px 16px;margin:12px 0 16px}
+.timebox .trow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.timebox label{font-weight:800}
+.timebox output{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:24px;color:var(--judah-deep);min-width:128px}
+@media (prefers-color-scheme:dark){.timebox output{color:#7cc4dc}}
+.timebox input[type=range]{flex:1 1 220px;accent-color:var(--gold);min-height:36px}
+.timebox .now{margin-top:8px;line-height:1.65;color:var(--muted);font-size:15px}
+.timebox .now b{color:var(--ink)}
+.eras{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.eras button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;
+  padding:8px 14px;min-height:38px;font-weight:700;font-size:14px}
+.eras button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.era-note{margin-top:10px;line-height:1.7;font-size:15px;display:none}
+.era-note.show{display:block}
+
+/* The map itself */
+.solomon{width:100%;border:0;border-radius:13px;padding:12px;color:#fff;font-weight:800;font-size:19px;
+  background:linear-gradient(90deg,var(--judah-deep),var(--judah) 55%,var(--israel));min-height:52px}
+.solomon small{display:block;font-weight:500;font-size:13px;opacity:.94}
 .split-note{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 4px}
-.map{display:grid;grid-template-columns:44px 1fr 74px 1fr 44px;gap:7px;margin-top:8px}
-.col-head{text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(19px,3.4vw,30px);padding:4px 0 8px}
-.col-head.judah{color:var(--judah)} .col-head.israel{color:var(--israel)} .col-head.prophets{color:var(--gold);font-size:clamp(16px,2.6vw,23px)}
-.col-head.empires,.col-head.years{font-size:10.5px;letter-spacing:-.02em;font-family:Heebo,sans-serif;color:var(--muted);font-weight:700;padding-top:14px;white-space:nowrap}
+.map{display:grid;grid-template-columns:46px 1fr 78px 1fr 46px;gap:7px;margin-top:8px}
+.col-head{text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(19px,3.2vw,29px);padding:4px 0 8px}
+.col-head.judah{color:var(--judah)} .col-head.israel{color:var(--israel)}
+.col-head.prophets{color:var(--gold);font-size:clamp(16px,2.5vw,22px)}
+.col-head.empires,.col-head.years{font-size:11px;font-family:Heebo,sans-serif;color:var(--muted);font-weight:700;padding-top:15px;white-space:nowrap}
 .kings{display:flex;flex-direction:column;gap:3px}
 .king{border:0;border-radius:9px;color:#fff;text-align:center;padding:4px 2px;position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15;
-  transition:transform .15s,box-shadow .15s,opacity .2s;min-height:38px;width:100%}
-.king .nm{font-weight:800;font-size:clamp(13px,2.2vw,17px)}
-.king .yr{font-size:11px;opacity:.92;font-weight:600}
-.king:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
-.king.selected{outline:3px solid var(--gold);outline-offset:1px;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;
+  transition:transform .15s,box-shadow .15s,opacity .25s;min-height:38px;width:100%}
+.king .nm{font-weight:800;font-size:clamp(13px,2.1vw,17px)}
+.king .yr{font-size:11px;opacity:.93;font-weight:600}
+.king:hover,.king:focus-visible{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.king.selected{outline:3px solid var(--gold);outline-offset:1px}
 .king.contemporary{outline:2px dashed var(--gold);outline-offset:1px}
-.king.dim{opacity:.22}
+.king.alive{outline:3px solid var(--ink);outline-offset:1px}
+.king.dim{opacity:.18}
 .king.learned::after{content:"✓";position:absolute;top:2px;inset-inline-start:6px;font-size:12px;font-weight:900}
-.prophet-col{position:relative;border:1.5px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--chip) 55%,transparent)}
+.prophet-col{position:relative;border:1.5px solid var(--line);border-radius:15px;background:var(--chip)}
 .prophet{position:absolute;inset-inline:3px;transform:translateY(-50%);border:0;background:transparent;color:var(--ink);
   font-weight:700;font-size:13.5px;padding:7px 2px;min-height:36px;border-radius:9px;line-height:1.2}
-.prophet:hover,.prophet.selected{background:var(--chip);color:var(--gold)}
+.prophet:hover,.prophet.selected{background:var(--paper);color:var(--gold)}
 .empire-col,.year-col{position:relative}
-.empire{position:absolute;inset-inline:0;border:0;border-radius:14px;color:#fff;font-weight:800;
+.empire{position:absolute;inset-inline:0;border:0;border-radius:13px;color:#fff;font-weight:800;
   writing-mode:vertical-rl;font-size:15px;letter-spacing:.06em;padding:10px 0}
-.empire.aram{background:#a99f8d;top:4%;height:42%}
+.empire.aram{background:#9a8f7a;top:4%;height:42%}
 .empire.assyria{background:var(--coral);top:20%;height:56%}
-.empire.babylon{background:#c94f38;top:80%;height:19%}
+.empire.babylon{background:#b8432f;top:80%;height:19%}
 .year-col{border-inline-start:2px solid var(--judah)}
-.year-tick{position:absolute;inset-inline-start:6px;transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
-.year-tick::before{content:"";position:absolute;inset-inline-start:-11px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--judah);transform:translateY(-50%)}
-.exile{margin-top:10px;border:1.5px dashed var(--coral);color:var(--coral);border-radius:14px;padding:12px;text-align:center;font-weight:800;background:color-mix(in srgb,var(--coral) 8%,transparent)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
-  padding:20px;position:sticky;top:86px;max-height:calc(100vh - 104px);overflow:auto}
+.year-tick{position:absolute;inset-inline-start:7px;transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.year-tick::before{content:"";position:absolute;inset-inline-start:-12px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--judah);transform:translateY(-50%)}
+.exile{margin-top:10px;border:1.5px dashed var(--coral);color:var(--coral);border-radius:13px;padding:12px;text-align:center;font-weight:800}
+
+/* Detail panel */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:22px;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}
 .panel .close{display:none}
 .panel .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
 .panel h2{font-family:"Frank Ruhl Libre",serif;font-size:42px;margin:10px 0 2px;line-height:1.1}
-.panel .sub{color:var(--muted);margin:0 0 14px;line-height:1.55}
+.panel .sub{color:var(--muted);margin:0 0 14px;line-height:1.7;font-size:16px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.fact{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fact{background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
 .fact span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
 .fact b{font-size:15.5px;line-height:1.45}
 .rating{font-weight:800}
 .rating.good{color:var(--good)} .rating.bad{color:var(--bad)} .rating.mixed{color:var(--mixed)}
 .panel h3{font-family:"Frank Ruhl Libre",serif;font-size:21px;margin:20px 0 8px}
-.panel ul{margin:0;padding-inline-start:20px;line-height:1.75}
-.panel p{line-height:1.75}
-.chapter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
-.chapter-row .ch{font-weight:800;min-width:92px}
-.src{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14px;border-radius:10px;
-  padding:10px 6px;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
-.src.s929{background:#7a4b12;color:#fff;border-color:#7a4b12}
-.src.sefaria{background:#1f4e79;color:#fff;border-color:#1f4e79}
-.src.mamre{background:var(--chip);color:var(--ink)}
-.src:hover{filter:brightness(1.08)}
-.src-note{font-size:13px;color:var(--muted);line-height:1.6}
+.panel ul{margin:0;padding-inline-start:20px;line-height:1.8}
+.panel p{line-height:1.8}
+.chapters{display:flex;flex-wrap:wrap;gap:7px}
+.chapters a{text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid var(--line);
+  background:var(--chip);border-radius:99px;padding:9px 15px;min-height:40px;display:inline-flex;align-items:center}
+.chapters a:hover{border-color:var(--gold);color:var(--gold)}
 .contemp{display:flex;gap:6px;flex-wrap:wrap}
 .contemp button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700}
 .nav-row{display:flex;gap:8px;margin-top:18px}
-.nav-row button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700}
-.learn-btn{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:0;background:var(--good);color:#fff;font-weight:800}
+.nav-row button{flex:1;min-height:46px;border-radius:11px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700}
+.learn-btn{width:100%;min-height:48px;margin-top:14px;border-radius:11px;border:0;background:var(--good);color:#fff;font-weight:800}
 .learn-btn[aria-pressed=true]{background:var(--chip);color:var(--good);border:1.5px solid var(--good)}
-section.block{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.deep p{margin:0 0 12px}
+.deep .why{border-inline-start:4px solid var(--gold);padding-inline-start:14px}
+
+/* Sections below the map */
+section.block{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
 section.block h2{font-family:"Frank Ruhl Libre",serif;font-size:30px;margin:0 0 6px}
-section.block .lead{color:var(--muted);line-height:1.7;margin:0 0 16px}
-.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.event{border:1px solid var(--line);background:var(--chip);border-radius:16px;padding:14px;text-align:right;color:var(--ink);min-height:44px}
-.event b{display:block;font-size:17px;margin-bottom:4px}
+section.block .lead{color:var(--muted);line-height:1.7;margin:0 0 16px;max-width:760px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.event{border:1px solid var(--line);background:var(--chip);border-radius:15px;padding:16px;text-align:right;color:var(--ink);min-height:44px}
+.event:hover{border-color:var(--gold)}
+.event b{display:block;font-size:17.5px;margin:3px 0 5px;font-family:"Frank Ruhl Libre",serif}
 .event .when{color:var(--gold);font-weight:800;font-size:13.5px}
-.event p{margin:6px 0 0;color:var(--muted);line-height:1.6;font-size:14.5px}
+.event p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px}
+.event .more{display:block;margin-top:10px;font-weight:800;font-size:13.5px;color:var(--judah-deep)}
+@media (prefers-color-scheme:dark){.event .more{color:#7cc4dc}}
 .quiz{display:none}
 .quiz.open{display:block}
 .quiz .q{font-size:20px;font-weight:800;line-height:1.6}
 .quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.quiz .opts button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:800;font-size:17px}
+.quiz .opts button{min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:800;font-size:17px}
 .quiz .opts button.correct{background:var(--good);color:#fff;border-color:var(--good)}
 .quiz .opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
 .quiz .feedback{margin-top:14px;font-weight:700;line-height:1.65;min-height:28px}
-.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.source-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--chip)}
-.source-card b{font-size:18px}
-.source-card p{color:var(--muted);line-height:1.65;margin:6px 0 0}
-footer{color:var(--muted);text-align:center;line-height:1.8;padding:28px 10px 0;font-size:14px}
+footer{color:var(--muted);text-align:center;line-height:1.85;padding:28px 10px 0;font-size:14px}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
-  .panel{position:fixed;inset-inline:0;bottom:0;top:auto;z-index:60;border-radius:24px 24px 0 0;
-    max-height:82dvh;transform:translateY(105%);transition:transform .3s ease;
+  .panel{position:fixed;inset-inline:0;bottom:0;top:auto;z-index:60;border-radius:22px 22px 0 0;
+    max-height:84dvh;transform:translateY(105%);transition:transform .3s ease;
     padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .panel.open{transform:translateY(0)}
   .panel .close{display:flex;position:sticky;top:0;float:left;width:42px;height:42px;border-radius:50%;
     border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:20px;align-items:center;justify-content:center;z-index:2}
-  .map{grid-template-columns:38px 1fr 52px 1fr 38px;gap:5px}
+  .map{grid-template-columns:38px 1fr 54px 1fr 38px;gap:5px}
   .prophet{font-size:12px}
   .empire{font-size:13px}
   .quiz .opts{grid-template-columns:1fr}
+  .hero{padding-top:2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -161,14 +185,15 @@ footer{color:var(--muted);text-align:center;line-height:1.8;padding:28px 10px 0;
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">ספר מלכים א ומלכים ב</div>
-    <h1>מפת מלכי ישראל ויהודה</h1>
-    <p>ממלכה אחת מתפצלת לשתיים, ונביאים עומדים ביניהן. לחצו על כל מלך, נביא או מעצמה, וקבלו את הסיפור, את הפרקים ואת קישורי הלימוד הישירים.</p>
+    <div>
+      <div class="kicker">ספר מלכים א ומלכים ב</div>
+      <h1>מפת מלכי ישראל ויהודה</h1>
+      <p>ממלכה אחת מתפצלת לשתיים, ונביאים עומדים ביניהן. התחילו במפה: לחצו על כל מלך, נביא או מעצמה, הזיזו את מחוון הזמן, וגלו מי שלט, מתי, ומה קרה בימיו.</p>
+    </div>
     <div class="stats">
       <div class="stat"><b>39</b><span>מלכים ומלכה אחת</span></div>
-      <div class="stat"><b>345</b><span>שנים בקירוב, מהפילוג עד החורבן</span></div>
+      <div class="stat"><b>345</b><span>שנים מהפילוג עד החורבן</span></div>
       <div class="stat"><b>47</b><span>פרקי מלכים א וב</span></div>
-      <div class="stat"><b>3</b><span>מקורות לימוד לכל פרק</span></div>
     </div>
   </header>
 
@@ -183,23 +208,30 @@ footer{color:var(--muted);text-align:center;line-height:1.8;padding:28px 10px 0;
     <div class="progress" aria-live="polite"><span id="progressText">למדתי 0 מתוך 40</span><span class="bar"><span class="fill" id="progressFill"></span></span></div>
   </div>
 
-  <section class="block quiz" id="quiz" aria-live="polite">
-    <h2>חידון המלכים</h2>
-    <p class="lead">שאלה אחת בכל פעם, מתוך נתוני המפה. ניקוד: <b id="score">0</b> מתוך <b id="asked">0</b></p>
-    <div class="q" id="quizQ"></div>
-    <div class="opts" id="quizOpts"></div>
-    <div class="feedback" id="quizFeedback"></div>
-    <button class="tool-btn primary" id="nextQ" style="display:none">שאלה הבאה</button>
-  </section>
-
   <div class="layout">
     <main class="map-card" aria-label="מפת המלכים">
-      <div class="legend">
-        <span><i style="background:var(--judah)"></i>יהודה, בית דוד, בירתה ירושלים</span>
-        <span><i style="background:var(--israel)"></i>ישראל, שושלות מתחלפות, בירתה שומרון</span>
-        <span>גובה הבלוק לפי שנות המלוכה במקרא</span>
+      <div class="map-head">
+        <h2>המפה</h2>
+        <div class="legend">
+          <span><i style="background:var(--judah)"></i>יהודה, בית דוד, ירושלים</span>
+          <span><i style="background:var(--israel)"></i>ישראל, שושלות מתחלפות, שומרון</span>
+          <span>גובה הבלוק לפי שנות המלוכה</span>
+        </div>
       </div>
-      <button class="solomon" id="solomonBtn">שלמה המלך, 40 שנה<small>הממלכה המאוחדת, לפני הפילוג. לחצו לפרטים ולקישורי הפרקים</small></button>
+
+      <div class="timebox">
+        <div class="trow">
+          <label for="yearRange">מסע בזמן</label>
+          <output id="yearOut" for="yearRange">כל התקופה</output>
+          <input type="range" id="yearRange" min="586" max="931" step="1" value="931" aria-label="בחירת שנה לפנה״ס">
+          <button class="tool-btn" id="yearReset">הצג הכול</button>
+        </div>
+        <div class="now" id="yearNow">הזיזו את המחוון כדי לראות מי מלך בישראל וביהודה באותה שנה בדיוק.</div>
+        <div class="eras" id="eras" role="group" aria-label="תקופות מרכזיות"></div>
+        <p class="era-note" id="eraNote"></p>
+      </div>
+
+      <button class="solomon" id="solomonBtn">שלמה המלך, 40 שנה<small>הממלכה המאוחדת, לפני הפילוג. לחצו לסיפורו</small></button>
       <div class="split-note">מות שלמה, כ-931 לפנה״ס: הממלכה מתפצלת. מימין ישראל, משמאל יהודה, ובתווך הנביאים.</div>
       <div class="map">
         <div class="col-head empires">מעצמות</div>
@@ -220,24 +252,23 @@ footer{color:var(--muted);text-align:center;line-height:1.8;padding:28px 10px 0;
   </div>
 
   <section class="block">
-    <h2>אירועים שמזיזים את המפה</h2>
-    <p class="lead">לחצו על אירוע כדי לפתוח את המלך שבימיו קרה, עם קישורי הפרקים.</p>
+    <h2>צמתים ששינו את גורל הממלכות</h2>
+    <p class="lead">שמונה רגעים שבהם ההיסטוריה של ישראל ויהודה שינתה כיוון. לחצו על צומת כדי לקרוא מה קרה, למה זה שינה הכול, ואיפה זה כתוב.</p>
     <div class="events" id="events"></div>
   </section>
 
-  <section class="block">
-    <h2>מקורות הלימוד</h2>
-    <p class="lead">כל פרק במפה מקושר ישירות לשלושה מקורות מוכרים. הקישורים נבדקו אחד אחד מול כותרת הפרק באתר היעד.</p>
-    <div class="sources">
-      <div class="source-card"><b>929, תנ״ך ביחד</b><p>הפרק עם ביאור הרב עדין אבן ישראל שטיינזלץ, הקראה, תקציר ומאמרים קצרים של כותבים רבים. טוב ללימוד יומי ולפתיחת שיחה.</p></div>
-      <div class="source-card"><b>ספריא</b><p>טקסט מנוקד עם מפרשים קלאסיים, תרגום וקישורים בין מקורות. טוב להעמקה ולבדיקת פסוק ופירושיו.</p></div>
-      <div class="source-card"><b>מכון ממרא</b><p>נוסח המקרא בעברית מול תרגום אנגלי, פרק אחר פרק. טוב לקריאה נקייה של הטקסט עצמו.</p></div>
-    </div>
+  <section class="block quiz" id="quiz" aria-live="polite">
+    <h2>חידון המלכים</h2>
+    <p class="lead">שאלה אחת בכל פעם, מתוך נתוני המפה. ניקוד: <b id="score">0</b> מתוך <b id="asked">0</b></p>
+    <div class="q" id="quizQ"></div>
+    <div class="opts" id="quizOpts"></div>
+    <div class="feedback" id="quizFeedback"></div>
+    <button class="tool-btn primary" id="nextQ" style="display:none">שאלה הבאה</button>
   </section>
 
   <footer>
-    שנות המלוכה וההערכה הדתית לפי ספר מלכים. התאריכים בלפנה״ס הם משוערים, ובמחקר יש שיטות תיארוך הנבדלות זו מזו בשנים אחדות, בין השאר בגלל מלוכה משותפת של אב ובן.<br>
-    לימוד פורה, אחים.
+    שנות המלוכה וההערכה הדתית לפי ספר מלכים. התאריכים בלפנה״ס משוערים, ובמחקר יש שיטות תיארוך הנבדלות זו מזו בשנים אחדות, בין השאר בגלל מלוכה משותפת של אב ובן.<br>
+    לימוד פורה.
   </footer>
 </div>
 
@@ -386,35 +417,58 @@ var EMPIRES=[
 {id:"babylon",name:"בבל",era:"האימפריה הבבלית החדשה",text:"אחרי מפלת אשור עלתה בבל של נבוכדנאצר. יהודה שועבדה, מרדיה דוכאו, וב-586 לפנה״ס נחרבו ירושלים והמקדש ויצאה גלות בבל.",king:"zedekiah"}
 ];
 
+
 var EVENTS=[
-{when:"כ-931 לפנה״ס",title:"פילוג הממלכה",text:"רחבעם עונה קשה, עשרת השבטים פורשים וממליכים את ירבעם.",king:"rehoboam"},
-{when:"כ-925 לפנה״ס",title:"מסע שישק",text:"שישק מלך מצרים עולה על יהודה ולוקח את אוצרות בית ה׳.",king:"rehoboam"},
-{when:"853 לפנה״ס",title:"קרב קרקר",text:"אחאב שותף בקואליציית מלכי האזור מול שלמנאסר מלך אשור.",king:"ahab"},
-{when:"כ-840 לפנה״ס",title:"מצבת מישע וכתובת בית דוד",text:"מישע מלך מואב מספר על מרידתו בישראל, וכתובת ארמית מזכירה את בית דוד.",king:"jehoram_i"},
-{when:"722 לפנה״ס",title:"חורבן שומרון",text:"אשור כובשת את שומרון ומגלה את ישראל. ממלכת ישראל תמה.",king:"hoshea"},
-{when:"701 לפנה״ס",title:"מסע סנחריב",text:"אשור מחריבה ערי יהודה וצרה על ירושלים, אך העיר ניצלת.",king:"hezekiah"},
-{when:"622 לפנה״ס בקירוב",title:"ספר התורה נמצא",text:"בימי יאשיהו נמצא ספר התורה במקדש ומתחילה רפורמה גדולה.",king:"josiah"},
-{when:"586 לפנה״ס",title:"חורבן ירושלים",text:"בבל שורפת את המקדש ומגלה את יהודה. סוף ספר מלכים.",king:"zedekiah"}
+{when:"כ-931 לפנה״ס",title:"פילוג הממלכה",text:"רחבעם עונה קשה, עשרת השבטים פורשים וממליכים את ירבעם.",king:"rehoboam",book:1,ch:[12],
+ deep:"עם מות שלמה באו שבטי הצפון לשכם וביקשו מרחבעם להקל את עול המסים והעבודה שאביו הטיל. הזקנים יעצו להיענות, הצעירים יעצו להכביד, ורחבעם בחר בצעירים: ״אבי יסר אתכם בשוטים, ואני אייסר אתכם בעקרבים״. עשרת השבטים פרשו והמליכו את ירבעם בן נבט, ורחבעם נשאר עם יהודה ובנימין בלבד.",
+ why:"מכאן ואילך יש שתי ממלכות, שני בתי מלוכה, ולבסוף גם שני מרכזי פולחן: ירושלים בדרום, ובית אל ודן בצפון. כמעט כל ספר מלכים הוא סיפורן המקביל של שתי הממלכות האלה, עד שכל אחת מהן נופלת בתורה."},
+{when:"כ-925 לפנה״ס",title:"מסע שישק",text:"שישק מלך מצרים עולה על יהודה ולוקח את אוצרות בית ה׳.",king:"rehoboam",book:1,ch:[14],
+ deep:"שנים ספורות אחרי הפילוג עלה שישק, מייסד השושלת ה-22 במצרים, במסע צבאי רחב בארץ. ספר מלכים מספר בקצרה שהוא לקח את אוצרות בית ה׳ ואת אוצרות בית המלך, כולל מגיני הזהב שעשה שלמה, ורחבעם החליפם במגיני נחושת. כתובת שישק בכרנך מונה ערים רבות בארץ שנכבשו במסע הזה.",
+ why:"זהו המבחן הראשון של הממלכות הצעירות מול מעצמה חיצונית, והוא מראה כמה מהר התפוגג כוחה של ממלכת שלמה. הזהב של ירושלים יצא למצרים, ובמקומו נשארו מגיני נחושת, תמונה מדויקת לירידת הכוח."},
+{when:"853 לפנה״ס",title:"קרב קרקר",text:"אחאב שותף בקואליציית מלכי האזור מול שלמנאסר מלך אשור.",king:"ahab",book:1,ch:[16],
+ deep:"שלמנאסר השלישי מלך אשור ירד מערבה, ומולו התארגנה קואליציה של מלכי סוריה והארץ, ובהם בן הדד מלך ארם ואחאב מלך ישראל. בכתובת שלמנאסר עצמו נמנה אחאב כמי שהביא לקרב אלפיים מרכבות ועשרת אלפים חיילים, הכוח הגדול בקואליציה. ספר מלכים אינו מספר על קרקר, כי עניינו ביחסי אחאב ואליהו, אבל הכתובת האשורית מגלה את עוצמתו המדינית של אחאב.",
+ why:"כאן מופיעה לראשונה אשור, המעצמה שתבלע את האזור כולו. ישראל של אחאב עוד חזקה דיה לעמוד מולה בקואליציה, אבל בעוד כמאה ושלושים שנה תיפול שומרון בידי אותה אשור עצמה."},
+{when:"כ-840 לפנה״ס",title:"מצבת מישע וכתובת בית דוד",text:"מישע מלך מואב מספר על מרידתו בישראל, וכתובת ארמית מזכירה את בית דוד.",king:"jehoram_i",book:2,ch:[3],
+ deep:"מישע מלך מואב הקים מצבת אבן ובה סיפר, מנקודת מבטו, איך מואב השתחררה מעול ישראל אחרי ימי אחאב. ספר מלכים מספר על אותה מלחמה מצד שני: יהורם מלך ישראל, יהושפט מלך יהודה ומלך אדום יצאו נגד מואב, והמסע הסתיים בנסיגה אחרי שמישע הקריב את בנו על החומה. מאותה תקופה בקירוב היא גם כתובת תל דן הארמית, המזכירה את ״בית דוד״, העדות החוץ-מקראית הקדומה ביותר לשושלת דוד.",
+ why:"אלה שתי עדויות חומריות נדירות שמאשרות מבחוץ שמות ומאורעות מספר מלכים: בית עמרי, מישע, ובית דוד. הן גם מראות איך נראה אותו סיפור כשהצד השני כותב אותו."},
+{when:"722 לפנה״ס",title:"חורבן שומרון",text:"אשור כובשת את שומרון ומגלה את ישראל. ממלכת ישראל תמה.",king:"hoshea",book:2,ch:[17],
+ deep:"הושע, אחרון מלכי ישראל, הפסיק לשלם מס לאשור וקשר קשר עם מצרים. שלמנאסר החמישי אסר אותו וצר על שומרון שלוש שנים, ובימי יורשו סרגון השני נפלה העיר. תושבי ישראל הוגלו לערי מדי ואשור, ובמקומם הובאו גולים מארצות אחרות, שמהם צמחו לימים השומרונים. ספר מלכים מקדיש לכך פרק שלם של הסבר תיאולוגי: ישראל חטאה בחטאת ירבעם ולא שמעה לנביאים.",
+ why:"ממלכת ישראל, שהייתה הגדולה והעשירה משתי הממלכות, נמחקה מהמפה אחרי כמאתיים שנה. עשרת השבטים אבדו בהיסטוריה, ויהודה נשארה לבדה מול אשור."},
+{when:"701 לפנה״ס",title:"מסע סנחריב",text:"אשור מחריבה ערי יהודה וצרה על ירושלים, אך העיר ניצלת.",king:"hezekiah",book:2,ch:[18,19],
+ deep:"חזקיהו מרד באשור, וסנחריב ירד ליהודה, כבש עשרות ערים בצורות, בהן לכיש, והגלה המונים. ירושלים נצורה, ורבשקה עמד ליד חומתה ולעג לביטחון העם בה׳ ובחזקיהו. לפי ספר מלכים, חזקיהו התפלל, ישעיהו ניבא שהעיר לא תיפול, ומלאך ה׳ הכה במחנה אשור בלילה אחד. סנחריב עצמו התפאר בכתובתו שסגר את חזקיהו בירושלים ״כציפור בכלוב״, אבל לא טען שכבש את העיר.",
+ why:"ירושלים שרדה את האימפריה שהחריבה את שומרון, וההצלה הזו נעשתה לאבן יסוד באמונה שירושלים והמקדש אינם נופלים. כעבור כמאה שנה, מול בבל, האמונה הזו תעמוד למבחן אחרון."},
+{when:"622 לפנה״ס בקירוב",title:"ספר התורה נמצא",text:"בימי יאשיהו נמצא ספר התורה במקדש ומתחילה רפורמה גדולה.",king:"josiah",book:2,ch:[22,23],
+ deep:"בשנת שמונה עשרה למלכות יאשיהו, בעת שיפוץ בית המקדש, מצא חלקיהו הכהן הגדול את ספר התורה. שפן הסופר קרא אותו לפני המלך, יאשיהו קרע את בגדיו, וחולדה הנביאה אישרה שהדברים אמת ושפורענות בוא תבוא, אך לא בימיו. המלך כרת ברית לפני ה׳ וביער עבודה זרה מירושלים ומיהודה ועד בית אל, וערך פסח שלא היה כמוהו מימי השופטים.",
+ why:"זו הרפורמה הדתית הגדולה בתולדות יהודה: ריכוז הפולחן בירושלים וביעור הבמות. חוקרים רבים קושרים את הספר שנמצא לספר דברים. אבל הרפורמה לא עצרה את החורבן, ויאשיהו עצמו נהרג במגידו בידי פרעה נכו."},
+{when:"586 לפנה״ס",title:"חורבן ירושלים",text:"בבל שורפת את המקדש ומגלה את יהודה. סוף ספר מלכים.",king:"zedekiah",book:2,ch:[25],
+ deep:"צדקיהו מרד בבבל, נבוכדנאצר צר על ירושלים כשנה וחצי, והעיר נבקעה ברעב. צדקיהו נתפס בערבות ירחו, בניו נשחטו לעיניו, עיניו עוורו והוא הוגלה לבבל. נבוזראדן שר הטבחים שרף את בית ה׳, את בית המלך ואת בתי ירושלים, ניתץ את החומות והגלה את שארית העם. רק דלת הארץ נשארה לעבוד את הכרמים והשדות.",
+ why:"כאן מסתיימות שתי הממלכות. ספר מלכים נחתם לא בחורבן עצמו אלא בתקווה קטנה: יהויכין, המלך הגולה, יוצא מבית הכלא בבבל ואוכל על שולחן מלך בבל. זרע בית דוד עוד חי."}
+];
+
+var ERAS=[
+{name:"הפילוג",year:925,note:"שתי ממלכות צעירות וחלשות. בישראל ירבעם מעמיד עגלי זהב בבית אל ובדן כדי לנתק את העם מירושלים, וביהודה רחבעם מאבד את אוצרות המקדש לידי שישק מלך מצרים."},
+{name:"בית עמרי ואליהו",year:860,note:"ישראל מתחזקת תחת עמרי ואחאב, בירתה שומרון, וקושרת קשרי נישואין עם צידון ויהודה. מול אחאב ואיזבל עומד אליהו הנביא, והמאבק על זהות ישראל מגיע לשיאו בהר הכרמל."},
+{name:"מהפכת יהוא",year:835,note:"יהוא כורת את בית אחאב ואת עובדי הבעל בישראל, וביהודה עתליה תופסת את המלוכה ומשמידה את זרע בית דוד, עד שיהוידע הכהן ממליך את יואש הקטן שהוסתר במקדש."},
+{name:"שגשוג ואזהרה",year:760,note:"ירבעם ב׳ מרחיב את גבולות ישראל ועוזיה מחזק את יהודה. שתי הממלכות עשירות, אבל עמוס והושע מנבאים על עוול חברתי ועל חורבן קרב, ואשור מתחזקת במזרח."},
+{name:"נפילת ישראל",year:722,note:"אשור כובשת את שומרון ומגלה את ישראל. יהודה של חזקיהו נשארת לבדה, מורדת באשור, ועומדת במצור סנחריב על ירושלים."},
+{name:"מיאשיהו עד החורבן",year:620,note:"יאשיהו מוצא את ספר התורה ועורך רפורמה גדולה, אבל נהרג במגידו. בניו נופלים בין מצרים לבבל, עד שבבל מחריבה את ירושלים והמקדש ב-586."}
 ];
 
 var byId={}; KINGS.forEach(function(k){byId[k.id]=k});
-var learned={}, selected=null, filter="all", query="";
+var learned={}, selected=null, filter="all", query="", yearFilter=null;
 
 function heNum(n){var m={1:"א",2:"ב",3:"ג",4:"ד",5:"ה",6:"ו",7:"ז",8:"ח",9:"ט",10:"י",11:"יא",12:"יב",13:"יג",14:"יד",15:"טו",16:"טז",17:"יז",18:"יח",19:"יט",20:"כ",21:"כא",22:"כב",23:"כג",24:"כד",25:"כה"};return m[n]||n}
 function link929(book,ch){return "https://www.929.org.il/page/"+(book===1?287+ch:309+ch)}
-function linkSefaria(book,ch){return "https://www.sefaria.org/"+(book===1?"I_Kings":"II_Kings")+"."+ch}
-function linkMamre(book,ch){return "https://mechon-mamre.org/p/pt/pt09"+(book===1?"a":"b")+(ch<10?"0":"")+ch+".htm"}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
-var COLORS={judah:"#1f8aa5",israel:"#3d9b6c"};
 function kingColor(k){
   if(k.id==="athaliah")return "#4a4a72";
-  if(k.kingdom==="judah")return ["asa","jehoshaphat","hezekiah","josiah"].indexOf(k.id)>-1?"#146b84":"#2393ad";
+  if(k.kingdom==="judah")return ["asa","jehoshaphat","hezekiah","josiah"].indexOf(k.id)>-1?"#0a5d77":"#1283a3";
   var d=k.dynasty;
   if(d==="בית ירבעם")return "#8e5aa8";
-  if(d==="בית בעשא")return "#d9822b";
+  if(d==="בית בעשא")return "#cf7a26";
   if(d==="בית עמרי")return "#3c5a80";
-  if(d==="בית יהוא")return "#35a06b";
+  if(d==="בית יהוא")return "#2e8b62";
   if(d==="בית מנחם")return "#7a5c48";
   return "#6b6257";
 }
@@ -455,12 +509,19 @@ function buildMap(){
     yc.appendChild(s);
   });
   var ev=document.getElementById("events");
-  EVENTS.forEach(function(e){
+  EVENTS.forEach(function(e,i){
     var b=document.createElement("button");
     b.className="event";
-    b.innerHTML='<span class="when">'+esc(e.when)+'</span><b>'+esc(e.title)+'</b><p>'+esc(e.text)+'</p>';
-    b.onclick=function(){selectKing(e.king,true)};
+    b.innerHTML='<span class="when">'+esc(e.when)+'</span><b>'+esc(e.title)+'</b><p>'+esc(e.text)+'</p><span class="more">לקרוא את הסיפור המלא</span>';
+    b.onclick=function(){selectEvent(i,true)};
     ev.appendChild(b);
+  });
+  var eras=document.getElementById("eras");
+  ERAS.forEach(function(e,i){
+    var b=document.createElement("button");
+    b.textContent=e.name; b.setAttribute("aria-pressed","false"); b.dataset.era=i;
+    b.onclick=function(){selectEra(i)};
+    eras.appendChild(b);
   });
 }
 
@@ -472,20 +533,17 @@ function contemporaries(k){
     return (k.id==="hezekiah"&&o.id==="hoshea")||(k.id==="hoshea"&&o.id==="hezekiah");
   });
 }
-function chapterRows(k){
-  var rows="";
-  function add(book,ch){
-    rows+='<div class="chapter-row"><span class="ch">מלכים '+(book===1?"א":"ב")+' פרק '+heNum(ch)+'</span>'
-      +'<a class="src s929" target="_blank" rel="noopener" href="'+link929(book,ch)+'">929</a>'
-      +'<a class="src sefaria" target="_blank" rel="noopener" href="'+linkSefaria(book,ch)+'">ספריא</a>'
-      +'<a class="src mamre" target="_blank" rel="noopener" href="'+linkMamre(book,ch)+'">מכון ממרא</a></div>';
-  }
-  k.ch.forEach(function(ch){add(k.book,ch)});
-  if(k.ch2)k.ch2.forEach(function(ch){add(k.book2,ch)});
-  return rows;
+function chapterChips(book,chapters){
+  return '<div class="chapters">'+chapters.map(function(ch){
+    return '<a target="_blank" rel="noopener" href="'+link929(book,ch)+'">מלכים '+(book===1?"א":"ב")+' פרק '+heNum(ch)+'</a>';
+  }).join("")+'</div>';
 }
 function openPanel(){document.getElementById("panel").classList.add("open")}
 function closePanel(){document.getElementById("panel").classList.remove("open")}
+function panelHead(tag,title,sub){
+  return '<button class="close" aria-label="סגירה" onclick="closePanel()">×</button>'
+    +'<span class="tag">'+esc(tag)+'</span><h2>'+esc(title)+'</h2><p class="sub">'+esc(sub)+'</p>';
+}
 
 function selectKing(id,open){
   selected=id;
@@ -502,10 +560,7 @@ function selectKing(id,open){
   var siblings=KINGS.filter(function(o){return o.kingdom===k.kingdom});
   var idx=siblings.indexOf(k);
   var prev=siblings[idx-1], next=siblings[idx+1];
-  var html='<button class="close" aria-label="סגירה" onclick="closePanel()">×</button>'
-    +'<span class="tag">'+kingdomName+' · '+esc(k.dynasty)+'</span>'
-    +'<h2>'+esc(k.name)+'</h2>'
-    +'<p class="sub">'+esc(k.summary)+'</p>'
+  var html=panelHead(kingdomName+" · "+k.dynasty,k.name,k.summary)
     +'<div class="facts">'
     +'<div class="fact"><span>שנות מלוכה במקרא</span><b>'+esc(k.years)+'</b></div>'
     +'<div class="fact"><span>תאריכים משוערים</span><b>'+k.start+' עד '+k.end+' לפנה״ס</b></div>'
@@ -520,9 +575,9 @@ function selectKing(id,open){
     html+='<h3>מי מלך מולו בממלכה השנייה</h3><div class="contemp">'
       +cont.map(function(o){return '<button onclick="selectKing(\''+o.id+'\',true)">'+esc(o.name)+'</button>'}).join("")+'</div>';
   }
-  html+='<h3>ללמוד את הפרקים</h3>'+chapterRows(k)
-    +'<p class="src-note">929 ללימוד יומי עם ביאור והקראה, ספריא למפרשים, מכון ממרא לטקסט נקי מול תרגום.</p>'
-    +'<button class="learn-btn" aria-pressed="'+!!learned[id]+'" onclick="toggleLearned(\''+id+'\')">'
+  html+='<h3>הפרקים עליו בספר מלכים</h3>'+chapterChips(k.book,k.ch);
+  if(k.ch2)html+='<div style="height:7px"></div>'+chapterChips(k.book2,k.ch2);
+  html+='<button class="learn-btn" aria-pressed="'+!!learned[id]+'" onclick="toggleLearned(\''+id+'\')">'
     +(learned[id]?"✓ למדתי את המלך הזה":"סמנו: למדתי את המלך הזה")+'</button>';
   if(prev||next){
     html+='<div class="nav-row">'
@@ -549,34 +604,82 @@ function selectProphet(i,open){
   document.querySelectorAll(".king").forEach(function(el){el.classList.remove("selected","contemporary")});
   var links="";
   if(p.ref.length===3){
-    links='<div class="chapter-row"><span class="ch">'+esc(p.ref[0])+'</span>'
-      +'<a class="src s929" target="_blank" rel="noopener" href="'+link929(p.ref[1],p.ref[2])+'">929</a>'
-      +'<a class="src sefaria" target="_blank" rel="noopener" href="'+linkSefaria(p.ref[1],p.ref[2])+'">ספריא</a>'
-      +'<a class="src mamre" target="_blank" rel="noopener" href="'+linkMamre(p.ref[1],p.ref[2])+'">מכון ממרא</a></div>';
+    links=chapterChips(p.ref[1],[p.ref[2]]);
   }else{
-    links='<div class="chapter-row"><span class="ch">'+esc(p.ref[0])+'</span>'
-      +'<a class="src sefaria" target="_blank" rel="noopener" href="https://www.sefaria.org/'+p.ref[1]+'.1">ספריא, פתיחת הספר</a></div>';
+    links='<div class="chapters"><a target="_blank" rel="noopener" href="https://www.sefaria.org/'+p.ref[1]+'.1">'+esc(p.ref[0])+'</a></div>';
   }
-  document.getElementById("panel").innerHTML='<button class="close" aria-label="סגירה" onclick="closePanel()">×</button>'
-    +'<span class="tag">נביא · '+esc(p.era)+'</span><h2>'+esc(p.name)+'</h2>'
-    +'<p class="sub">'+esc(p.text)+'</p><h3>ללמוד</h3>'+links;
+  document.getElementById("panel").innerHTML=panelHead("נביא · "+p.era,p.name,p.text)
+    +'<h3>לקרוא</h3>'+links;
   if(open)openPanel();
 }
 function selectEmpire(id,open){
   var e=EMPIRES.filter(function(x){return x.id===id})[0];
-  document.getElementById("panel").innerHTML='<button class="close" aria-label="סגירה" onclick="closePanel()">×</button>'
-    +'<span class="tag">מעצמה · '+esc(e.era)+'</span><h2>'+esc(e.name)+'</h2>'
-    +'<p class="sub">'+esc(e.text)+'</p>'
+  document.getElementById("panel").innerHTML=panelHead("מעצמה · "+e.era,e.name,e.text)
     +'<div class="contemp"><button onclick="selectKing(\''+e.king+'\',true)">למלך שבימיו זה קרה: '+esc(byId[e.king].name)+'</button></div>';
   if(open)openPanel();
 }
+function selectEvent(i,open){
+  var e=EVENTS[i];
+  document.getElementById("panel").innerHTML=panelHead("צומת היסטורי · "+e.when,e.title,e.text)
+    +'<div class="deep"><h3>מה קרה</h3><p>'+esc(e.deep)+'</p>'
+    +'<h3>למה זה שינה הכול</h3><p class="why">'+esc(e.why)+'</p></div>'
+    +'<h3>איפה זה כתוב</h3>'+chapterChips(e.book,e.ch)
+    +'<div class="nav-row"><button onclick="selectKing(\''+e.king+'\',true)">לכרטיס של '+esc(byId[e.king].name)+'</button></div>';
+  if(open){openPanel();document.getElementById("panel").scrollTop=0;
+    if(window.innerWidth>900)document.querySelector(".layout").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+
+/* Time explorer */
+function applyYear(year){
+  yearFilter=year;
+  var out=document.getElementById("yearOut"), now=document.getElementById("yearNow");
+  if(year===null){
+    out.textContent="כל התקופה";
+    now.textContent="הזיזו את המחוון כדי לראות מי מלך בישראל וביהודה באותה שנה בדיוק.";
+    document.querySelectorAll(".king").forEach(function(el){el.classList.remove("alive")});
+    applyFilter(); return;
+  }
+  out.textContent=year+" לפנה״ס";
+  var alive=KINGS.filter(function(k){return k.kingdom!=="united"&&k.start>=year&&year>=k.end});
+  var isr=alive.filter(function(k){return k.kingdom==="israel"});
+  var jud=alive.filter(function(k){return k.kingdom==="judah"});
+  function names(list){return list.length?list.map(function(k){return "<b>"+esc(k.name)+"</b>"}).join(", "):"אין ממלכה"}
+  now.innerHTML="בשנת "+year+" לפנה״ס: בישראל מולך "+names(isr)+", וביהודה מולך "+names(jud)+".";
+  document.querySelectorAll(".king").forEach(function(el){
+    var k=byId[el.dataset.id];
+    el.classList.toggle("alive",alive.indexOf(k)>-1);
+  });
+  applyFilter();
+}
+function selectEra(i){
+  var e=ERAS[i];
+  document.querySelectorAll("#eras button").forEach(function(b){
+    b.setAttribute("aria-pressed",+b.dataset.era===i);
+  });
+  var note=document.getElementById("eraNote");
+  note.textContent=e.note; note.classList.add("show");
+  var range=document.getElementById("yearRange");
+  range.value=e.year;
+  applyYear(e.year);
+}
+document.getElementById("yearRange").addEventListener("input",function(e){
+  document.querySelectorAll("#eras button").forEach(function(b){b.setAttribute("aria-pressed","false")});
+  document.getElementById("eraNote").classList.remove("show");
+  applyYear(+e.target.value);
+});
+document.getElementById("yearReset").onclick=function(){
+  document.querySelectorAll("#eras button").forEach(function(b){b.setAttribute("aria-pressed","false")});
+  document.getElementById("eraNote").classList.remove("show");
+  applyYear(null);
+};
 
 function applyFilter(){
   document.querySelectorAll(".king").forEach(function(el){
     var k=byId[el.dataset.id];
     var matchKingdom=filter==="all"||k.kingdom===filter;
     var matchQuery=!query||k.name.indexOf(query)>-1||k.dynasty.indexOf(query)>-1;
-    el.classList.toggle("dim",!(matchKingdom&&matchQuery));
+    var matchYear=yearFilter===null||(k.start>=yearFilter&&yearFilter>=k.end);
+    el.classList.toggle("dim",!(matchKingdom&&matchQuery&&matchYear));
   });
 }
 document.querySelectorAll("[data-filter]").forEach(function(b){
@@ -633,7 +736,7 @@ function newQuestion(){
     b.onclick=function(){
       if(quizAnswer.done)return; quizAnswer.done=true; asked++;
       if(opt===correct){score++;b.classList.add("correct");
-        document.getElementById("quizFeedback").textContent="נכון. פתחו את כרטיס המלך כדי להעמיק ולקרוא את הפרקים.";
+        document.getElementById("quizFeedback").textContent="נכון. פתחו את כרטיס המלך כדי להעמיק.";
       }else{b.classList.add("wrong");
         document.getElementById("quizFeedback").textContent="לא בדיוק. התשובה: "+correct+".";
         box.querySelectorAll("button").forEach(function(x){if(x.textContent===correct)x.classList.add("correct")});
