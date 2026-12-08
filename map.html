@@ -244,10 +244,17 @@ section.block{scroll-margin-top:96px}
   box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .pin--on{background:var(--gold);width:34px;height:34px;font-size:16px}
 .place-list{display:flex;flex-direction:column;gap:7px;max-height:560px;overflow:auto;padding-inline-end:2px}
-.place-row{display:flex;gap:11px;align-items:flex-start;text-align:right;width:100%;
+.place-row{display:flex;flex-direction:column;gap:8px;text-align:right;width:100%;
   border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:13px;
-  padding:11px 13px;line-height:1.55;font:inherit}
-button.place-row{cursor:pointer}
+  padding:11px 13px;line-height:1.55}
+.place-jump{display:flex;gap:11px;align-items:flex-start;text-align:right;width:100%;
+  background:none;border:0;padding:0;color:inherit;font:inherit;line-height:1.55}
+button.place-jump{cursor:pointer}
+.place-src{align-self:flex-start;margin-inline-start:38px;text-decoration:none;font-weight:700;
+  font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:99px;
+  padding:5px 12px;min-height:32px;display:inline-flex;align-items:center}
+.place-src:hover{border-color:var(--gold);color:var(--gold)}
+.panel-place .place-src{margin-inline-start:0;margin-top:6px}
 .place-row:hover{border-color:var(--israel)}
 .place-row.map-selected{border-color:var(--gold);background:var(--paper);box-shadow:0 0 0 1.5px var(--gold)}
 .place-row.unplotted{opacity:.85;border-style:dashed}
@@ -387,7 +394,7 @@ footer{color:var(--muted);text-align:center;line-height:1.85;padding:28px 10px 0
 
   <section class="block" id="places">
     <h2>מפת המקומות: איפה מלכו מלכי ישראל</h2>
-    <p class="lead">המקומות האמיתיים של עשרים מלכי ישראל, כולל תבני הטוען לכתר: הבירה, הערים שבנה או ביצר, אתרי הקרב ומקומות האירועים המרכזיים, עם השם המודרני של כל אתר. בחרו מלך והמפה תראה רק את המקומות שלו, ולצידה הממצא הארכיאולוגי הקשור אליו, או ציון מפורש שאין ממצא מוצק. זיהוי שנוי במחלוקת מסומן ככזה, ומקום שאין לו זיהוי ודאי אינו מקבל נקודה על המפה. זה השלב הראשון, מלכי ישראל בלבד: המקומות והממצאים של שלמה ומלכי יהודה מופיעים בינתיים בכרטיס של כל אחד מהם, והם ייכנסו למפה בשלב הבא.</p>
+    <p class="lead">המקומות האמיתיים של עשרים מלכי ישראל, כולל תבני הטוען לכתר: הבירה, הערים שבנה או ביצר, אתרי הקרב ומקומות האירועים המרכזיים, עם השם המודרני של כל אתר. בחרו מלך והמפה תראה רק את המקומות שלו, ולצידה הממצא הארכיאולוגי הקשור אליו, או ציון מפורש שאין ממצא מוצק. זיהוי שנוי במחלוקת מסומן ככזה, ומקום שאין לו זיהוי ודאי אינו מקבל נקודה על המפה. לכל מקום ברשימה ולכל ממצא ארכיאולוגי יש קישור למקור, כאן במפה וגם בכרטיס של המלך. זה השלב הראשון, מלכי ישראל בלבד: המקומות והממצאים של שלמה ומלכי יהודה מופיעים בינתיים בכרטיס של כל אחד מהם, והם ייכנסו למפה בשלב הבא.</p>
     <div class="place-kings" id="placeKings" role="group" aria-label="בחירת מלך למפת המקומות"></div>
     <div class="places-grid">
       <div>
@@ -1420,28 +1427,28 @@ function allChaptersHtml(id){
    disputed = the identification is accepted but not certain.
    offMap = listed with its context but not pinned, with the reason. */
 var PLACES={
- shechem:{name:"שכם",modern:"תל בלאטה, ליד שכם",lat:32.2136,lng:35.2820},
- penuel:{name:"פנואל",modern:"תל א-דהב המזרחי, ירדן",lat:32.1870,lng:35.6921,disputed:"זיהוי שנוי במחלוקת"},
- bethel:{name:"בית אל",modern:"ביתין",lat:31.9226,lng:35.2450},
- dan:{name:"דן",modern:"תל דן",lat:33.2489,lng:35.6525},
- tirzah:{name:"תרצה",modern:"תל אל-פארעה (צפון)",lat:32.2874,lng:35.3378},
- gibbethon:{name:"גבתון",modern:"תל מלאט / תל מלוט",lat:31.8564,lng:34.8656,disputed:"זיהוי בביטחון בינוני"},
- ramah:{name:"רמה",modern:"א-רם, צפון לירושלים",lat:31.8540,lng:35.2320},
- ijon:{name:"עיון",modern:"תל דבין, לבנון",lat:33.3453,lng:35.5900},
- abel:{name:"אבל בית מעכה",modern:"תל אביל אל-קמח, ליד מטולה",lat:33.2581,lng:35.5810},
- samaria:{name:"שומרון",modern:"סבסטיה",lat:32.2764,lng:35.1950},
- jezreel:{name:"יזרעאל",modern:"תל יזרעאל / זרעין",lat:32.5579,lng:35.3280},
- carmel:{name:"הר הכרמל",modern:"רכס הכרמל, אתר המסורת אל-מחרקה בקצהו הדרום מזרחי",lat:32.7294,lng:35.0498},
- aphek:{name:"אפק (בבשן)",modern:"אזור פיק / תל עין גב, מזרח לכנרת",lat:32.7667,lng:35.7000,disputed:"זיהוי שנוי במחלוקת"},
- ramoth:{name:"רמות גלעד",modern:"תל א-רמית, ירדן",lat:32.5000,lng:36.0150,disputed:"זיהוי שנוי במחלוקת, חלופה: א-רמתא"},
- qarqar:{name:"קרקר",modern:"תל קרקור, סוריה",lat:35.7431,lng:36.3303,offMap:"מחוץ למפת ישראל, בסוריה של היום, ולכן אינו מסומן כאן"},
- megiddo:{name:"מגידו",modern:"תל מגידו",lat:32.5853,lng:35.1844},
- ekron:{name:"עקרון",modern:"תל מקנה, ליד רבדים",lat:31.7789,lng:34.8499},
- bethshemesh:{name:"בית שמש",modern:"תל בית שמש",lat:31.7510,lng:34.9747},
- karnaim:{name:"קרנים",modern:"שיח׳ סעד, חורן, סוריה",lat:32.8360,lng:36.0350,disputed:"זיהוי שנוי במחלוקת"},
- lodebar:{name:"לו דבר",modern:"צפון הגלעד, ליד הירמוך",offMap:"לא מזוהה בוודאות, ולכן אין לו נקודה על המפה"},
- kedesh:{name:"קדש",modern:"תל קדש, גליל עליון",lat:33.1247,lng:35.5358},
- hazor:{name:"חצור",modern:"תל חצור",lat:33.0167,lng:35.5669}
+ shechem:{name:"שכם",modern:"תל בלאטה, ליד שכם",lat:32.2136,lng:35.2820,src:["שכם, תל בלאטה, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Tell_Balata"]},
+ penuel:{name:"פנואל",modern:"תל א-דהב המזרחי, ירדן",lat:32.1870,lng:35.6921,disputed:"זיהוי שנוי במחלוקת",src:["פנואל, OpenBible.info","https://www.openbible.info/geo/modern/m222ca7/tell-edh-dhahab-esh-sherqiyeh"]},
+ bethel:{name:"בית אל",modern:"ביתין",lat:31.9226,lng:35.2450,src:["בית אל, ביתין, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Bethel"]},
+ dan:{name:"דן",modern:"תל דן",lat:33.2489,lng:35.6525,src:["דן, תל דן, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Dan_(ancient_city)"]},
+ tirzah:{name:"תרצה",modern:"תל אל-פארעה (צפון)",lat:32.2874,lng:35.3378,src:["תרצה, תל אל-פארעה, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Tirzah_(Tell_el-Farah_North)"]},
+ gibbethon:{name:"גבתון",modern:"תל מלאט / תל מלוט",lat:31.8564,lng:34.8656,disputed:"זיהוי בביטחון בינוני",src:["גבתון, OpenBible.info","https://www.openbible.info/geo/modern/m40394a/tell-melat"]},
+ ramah:{name:"רמה",modern:"א-רם, צפון לירושלים",lat:31.8540,lng:35.2320,src:["רמה, KontextBibel","https://www.kontextbibel.com/en/place/ramah-9/"]},
+ ijon:{name:"עיון",modern:"תל דבין, לבנון",lat:33.3453,lng:35.5900,src:["עיון, אנציקלופדיית המקרא של Bible Gateway","https://www.BibleGateWay.com/resources/encyclopedia-of-the-bible/Ijon"]},
+ abel:{name:"אבל בית מעכה",modern:"תל אביל אל-קמח, ליד מטולה",lat:33.2581,lng:35.5810,src:["אבל בית מעכה, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Abel-beth-maachah"]},
+ samaria:{name:"שומרון",modern:"סבסטיה",lat:32.2764,lng:35.1950,src:["שומרון, סבסטיה, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Samaria_(ancient_city)"]},
+ jezreel:{name:"יזרעאל",modern:"תל יזרעאל / זרעין",lat:32.5579,lng:35.3280,src:["יזרעאל, תל יזרעאל, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Tel_Jezreel"]},
+ carmel:{name:"הר הכרמל",modern:"רכס הכרמל, אתר המסורת אל-מחרקה בקצהו הדרום מזרחי",lat:32.7294,lng:35.0498,src:["הר הכרמל, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Carmel_range"]},
+ aphek:{name:"אפק (בבשן)",modern:"אזור פיק / תל עין גב, מזרח לכנרת",lat:32.7667,lng:35.7000,disputed:"זיהוי שנוי במחלוקת",src:["אפק בבשן, Bible.org","https://study.bible.org/topics/aphek"]},
+ ramoth:{name:"רמות גלעד",modern:"תל א-רמית, ירדן",lat:32.5000,lng:36.0150,disputed:"זיהוי שנוי במחלוקת, חלופה: א-רמתא",src:["רמות גלעד, OpenBible.info","https://www.openbible.info/geo/ancient/a2fe63c/ramoth-gilead"]},
+ qarqar:{name:"קרקר",modern:"תל קרקור, סוריה",lat:35.7431,lng:36.3303,offMap:"מחוץ למפת ישראל, בסוריה של היום, ולכן אינו מסומן כאן",src:["קרקר, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Qarqar"]},
+ megiddo:{name:"מגידו",modern:"תל מגידו",lat:32.5853,lng:35.1844,src:["מגידו, תל מגידו, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Tel_Megiddo"]},
+ ekron:{name:"עקרון",modern:"תל מקנה, ליד רבדים",lat:31.7789,lng:34.8499,src:["עקרון, תל מקנה, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Ekron"]},
+ bethshemesh:{name:"בית שמש",modern:"תל בית שמש",lat:31.7510,lng:34.9747,src:["בית שמש, מכון הארכיאולוגיה, אוניברסיטת תל אביב","https://en-humanities.tau.ac.il/beth-shemesh"]},
+ karnaim:{name:"קרנים",modern:"שיח׳ סעד, חורן, סוריה",lat:32.8360,lng:36.0350,disputed:"זיהוי שנוי במחלוקת",src:["קרנים, Biblexika","https://www.biblexika.com/bible-places/karnaim"]},
+ lodebar:{name:"לו דבר",modern:"צפון הגלעד, ליד הירמוך",offMap:"לא מזוהה בוודאות, ולכן אין לו נקודה על המפה",src:["לו דבר, BiblicalTraining","https://www.biblicaltraining.org/library/lo-debar"]},
+ kedesh:{name:"קדש",modern:"תל קדש, גליל עליון",lat:33.1247,lng:35.5358,src:["קדש, תל קדש, ויקיפדיה האנגלית","https://en.wikipedia.org/wiki/Kedesh"]},
+ hazor:{name:"חצור",modern:"תל חצור",lat:33.0167,lng:35.5669,src:["חצור, תל חצור, UNESCO","https://whc.unesco.org/document/164230"]}
 };
 var PLACE_KINGS=[
  {id:"jeroboam1",name:"ירבעם א׳"},{id:"nadab",name:"נדב"},{id:"baasha",name:"בעשא"},
@@ -1562,6 +1569,10 @@ function kingsAtPlace(placeId){
     return KING_PLACES[pk.id].places.some(function(p){return p[0]===placeId});
   }).map(function(pk){return pk.name});
 }
+function placeSrcHtml(pl){
+  if(!pl.src)return "";
+  return '<a class="place-src" target="_blank" rel="noopener" href="'+pl.src[1]+'">מקור: '+esc(pl.src[0])+'</a>';
+}
 function archHtmlFor(id){
   var d=KING_PLACES[id];
   var html='<span class="arch-status">'+esc(d.archStatus)+'</span><p>'+esc(d.arch)+'</p>';
@@ -1579,7 +1590,7 @@ function israelHtml(id){
       return '<div class="panel-place"><b>'+esc(pl.name)+'</b> <span class="pp-modern">'+esc(pl.modern)+'</span>'
         +(pl.disputed?'<span class="uncertain">'+esc(pl.disputed)+'</span>':"")
         +(pl.offMap?'<span class="uncertain">לא מסומן על המפה</span>':"")
-        +'<span class="pp-ctx">'+esc(p[1])+'</span></div>';
+        +'<span class="pp-ctx">'+esc(p[1])+'</span>'+placeSrcHtml(pl)+'</div>';
     }).join("")
     +'</div><h3>ארכיאולוגיה: מה נמצא ומה לא</h3>'+archHtmlFor(id)
     +'<button class="tool-btn places-go" onclick="goPlaces(\''+id+'\')">המקומות שלו על מפת המקומות</button></div>';
@@ -1598,7 +1609,7 @@ function placeRowHtml(placeId,ctx,num){
     +(pl.offMap?'<span class="uncertain">לא מסומן על המפה</span>':"")
     +'<span class="pp-ctx">'+esc(ctx)+'</span>'
     +(pl.offMap?'<span class="pp-ctx">'+esc(pl.offMap)+'.</span>':"")
-    +'</span>';
+    +'</span>'+placeSrcHtml(pl);
 }
 function selectPlaceKing(id){
   placeKingSelected=id;
@@ -1613,7 +1624,11 @@ function selectPlaceKing(id){
     document.getElementById("placeArch").innerHTML=
       '<h3>ארכיאולוגיה: התמונה כולה</h3>'
       +'<span class="arch-status">9 מלכים עם ממצא מוצק, 11 בלי</span>'
-      +'<p>ממצא מוצק יש לעמרי, אחאב, יהורם, יהוא, יהואש, ירבעם ב׳, מנחם, פקח והושע, חלקם בשחזור חלקי או בכתובת שבורה. לירבעם א׳, נדב, בעשא, אלה, זמרי, תבני, אחזיה, יהואחז, זכריה, שלום ופקחיה אין ממצא מוצק, והכרטיס של כל אחד אומר זאת במפורש. בחרו מלך כדי לראות את הממצא שלו ואת המקור.</p>';
+      +'<p>ממצא מוצק יש לעמרי, אחאב, יהורם, יהוא, יהואש, ירבעם ב׳, מנחם, פקח והושע, חלקם בשחזור חלקי או בכתובת שבורה. לירבעם א׳, נדב, בעשא, אלה, זמרי, תבני, אחזיה, יהואחז, זכריה, שלום ופקחיה אין ממצא מוצק, והכרטיס של כל אחד אומר זאת במפורש. בחרו מלך כדי לראות את הממצא שלו, או פתחו כאן את מקור הממצא של כל מלך שיש לו ממצא:</p>'
+      +'<div class="arch-links">'+PLACE_KINGS.filter(function(pk){return KING_PLACES[pk.id].archLinks.length}).map(function(pk){
+          return KING_PLACES[pk.id].archLinks.map(function(l){
+            return '<a target="_blank" rel="noopener" href="'+l[1]+'">מקור: '+esc(pk.name)+', '+esc(l[0])+'</a>'}).join("");
+        }).join("")+'</div>';
   }else{
     entries=KING_PLACES[id].places;
     document.getElementById("placeArch").innerHTML=
@@ -1625,17 +1640,25 @@ function selectPlaceKing(id){
   var list=document.getElementById("placeList");
   list.innerHTML="";
   var rows=[];
+  function placeRowEl(e,num,plottedRow){
+    var wrap=document.createElement("div");
+    wrap.className="place-row"+(plottedRow?"":" unplotted");
+    var jump=document.createElement(plottedRow?"button":"div");
+    jump.className="place-jump";
+    if(plottedRow)jump.type="button";
+    jump.innerHTML=placeRowHtml(e[0],e[1],num);
+    /* the source link sits outside the jump button; move it out of it */
+    var srcLink=jump.querySelector(".place-src");
+    wrap.appendChild(jump);
+    if(srcLink){srcLink.addEventListener("click",function(ev){ev.stopPropagation()});wrap.appendChild(srcLink);}
+    return wrap;
+  }
   plotted.forEach(function(e,i){
-    var b=document.createElement("button");
-    b.className="place-row"; b.type="button";
-    b.innerHTML=placeRowHtml(e[0],e[1],i+1);
-    list.appendChild(b); rows.push(b);
+    var row=placeRowEl(e,i+1,true);
+    list.appendChild(row); rows.push(row);
   });
   unplotted.forEach(function(e){
-    var div=document.createElement("div");
-    div.className="place-row unplotted";
-    div.innerHTML=placeRowHtml(e[0],e[1],null);
-    list.appendChild(div);
+    list.appendChild(placeRowEl(e,null,false));
   });
   if(placesMapUnavailable)return;
   if(placesMapHandle&&placesMapHandle.destroy){try{placesMapHandle.destroy()}catch(err){}}
