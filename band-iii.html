@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Band III English Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#eef1e4; --surface:#ffffff; --surface2:#f6f8ee; --text:#141a2e; --dim:#5b6480;
+  --border:#d8dcc8; --accent:#4d7c0f; --accent-soft:#e6f0cf; --on-accent:#ffffff;
+  --coral:#c93424; --coral-soft:#fdeceb; --amber:#b45309; --amber-soft:#fdf0dc;
+  --shadow:0 10px 30px rgba(20,26,46,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1220; --surface:#161d31; --surface2:#1b2440; --text:#eef1ff; --dim:#9aa5c4;
+    --border:#2a3350; --accent:#b6f09c; --accent-soft:#22351a; --on-accent:#14240a;
+    --coral:#ff7a6e; --coral-soft:#3a1d1d; --amber:#ffc24d; --amber-soft:#382c14;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:'Heebo','Segoe UI',system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+button:disabled{cursor:default;opacity:.55}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:800}
+.chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px}
+.chip.amber{color:var(--amber)} .chip.coral{color:var(--coral)}
+h1{font-size:30px;font-weight:900;line-height:1.15;margin:16px 0 4px}
+h1 .accent{color:var(--accent)}
+.sub{color:var(--dim);font-size:15px;margin:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:4px;margin-top:16px}
+.tabs button{border:0;background:transparent;border-radius:12px;padding:10px 4px;font-weight:800;color:var(--dim)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:18px;font-weight:900}
+.plan-head{color:var(--accent);font-weight:800;margin:4px 0}
+ul.tips{margin:8px 0 0;padding-inline-start:20px;color:var(--dim);font-size:14.5px;line-height:1.65}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin-top:10px}
+.bar{flex:1;height:10px;border-radius:999px;background:var(--border);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .45s ease}
+.bar.amber>i{background:var(--amber)} .bar.coral>i{background:var(--coral)}
+.len-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.len-row .lbl{font-size:14px;font-weight:800;color:var(--dim)}
+.pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:8px 18px;font-weight:900;color:var(--dim)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.due-note{font-size:14px;font-weight:800;color:var(--coral)}
+.modes{display:grid;gap:12px;margin-top:14px}
+@media(min-width:620px){.modes{grid-template-columns:1fr 1fr}}
+.mode{text-align:right;background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.mode:active{transform:scale(.99)}
+.mode .t{font-size:19px;font-weight:900}
+.mode .d{font-size:14px;color:var(--dim);margin-top:3px;line-height:1.5}
+.mode .badge{margin-top:8px;font-size:14px;font-weight:900;color:var(--coral)}
+.mode .tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.02em;border-radius:999px;
+  padding:3px 10px;margin-bottom:10px;background:var(--accent-soft);color:var(--accent)}
+.mode.hot .tag{background:var(--coral-soft);color:var(--coral)}
+.mode.warm .tag{background:var(--amber-soft);color:var(--amber)}
+.weak-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weak-chips span{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.weak-chips .x{color:var(--coral);font-weight:900}
+h2.sec{font-size:18px;font-weight:900;margin:26px 0 0}
+.recent-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:12px 16px;margin-top:8px;font-size:14px;font-weight:800}
+.recent-row .when{color:var(--dim)} .recent-row .sc{font-size:17px}
+.qmeta{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin-top:20px}
+.qmeta .ok{color:var(--accent)} .qmeta .streak{color:var(--amber)}
+.timer{font-size:17px;color:var(--dim)} .timer.low{color:var(--coral)}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:30px 22px;
+  text-align:center;margin-top:14px;box-shadow:var(--shadow)}
+.retry{font-size:13px;font-weight:900;color:var(--coral);margin-bottom:10px}
+.prompt{font-size:40px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.prompt.cloze{font-size:22px;font-weight:800;line-height:1.55}
+.prompt.latin{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.qsub{margin-top:12px;font-size:14.5px;color:var(--dim);line-height:1.55}
+.options{display:grid;gap:10px;margin-top:16px}
+@media(min-width:620px){.options{grid-template-columns:1fr 1fr}}
+.opt{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px;
+  font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.opt.latin{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.opt:disabled{opacity:1}
+.opt.right{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.wrongpick{border-color:var(--coral);color:var(--coral)}
+.type-row{display:flex;gap:8px;margin-top:16px}
+.type-row input{flex:1;min-width:0;background:var(--surface);border:2px solid var(--border);border-radius:18px;
+  padding:15px 16px;font-size:18px;font-weight:800;outline:none;font-family:'IBM Plex Mono',ui-monospace,monospace}
+.type-row input:focus{border-color:var(--accent)}
+.btn{border:0;border-radius:18px;padding:14px 22px;font-size:17px;font-weight:900;background:var(--accent);color:var(--on-accent)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.feedback{border-radius:22px;padding:20px;margin-top:16px;background:var(--surface);border:2px solid var(--accent)}
+.feedback.bad{border-color:var(--coral)}
+.feedback .head{font-size:21px;font-weight:900;color:var(--accent)}
+.feedback.bad .head{color:var(--coral)}
+.feedback .head .ans{color:var(--text);font-size:16px}
+.feedback .line{margin-top:8px;font-size:16.5px}
+.feedback .fam{color:var(--dim);font-size:14.5px}
+.feedback .ex{margin:6px 0 0;font-style:italic;color:var(--dim);font-size:15px;text-align:left}
+.feedback .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--dim)}
+.feedback .btn{width:100%;margin-top:16px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--border)}
+.dots i.on{background:var(--accent)}
+.quit{width:100%;background:none;border:0;color:var(--dim);font-weight:800;font-size:14px;margin-top:14px;padding:10px}
+.score-big{font-size:84px;font-weight:900;line-height:1;font-family:'IBM Plex Mono',ui-monospace,monospace}
+.grade{font-size:21px;font-weight:900;margin-top:6px}
+.verdict{color:var(--dim);font-size:15px;line-height:1.6;max-width:460px;margin:8px auto 0}
+.center{text-align:center}
+.bytype-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin-top:10px}
+.bytype-row .lbl{width:150px;flex-shrink:0}
+@media(max-width:480px){.bytype-row .lbl{width:118px}}
+.mistake{border-bottom:1px solid var(--border);padding:12px 0}
+.mistake:last-child{border-bottom:0;padding-bottom:0}
+.mistake .given{color:var(--dim);font-size:14px}
+.mistake .ex{margin:4px 0 0;font-style:italic;color:var(--dim);font-size:14.5px;text-align:left}
+.actions{display:grid;gap:10px;margin-top:16px}
+@media(min-width:620px){.actions{grid-template-columns:1fr 1fr 1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 8px;text-align:center}
+.stat .v{font-size:25px;font-weight:900;font-family:'IBM Plex Mono',ui-monospace,monospace}
+.stat .l{font-size:12.5px;font-weight:800;color:var(--dim);margin-top:2px;line-height:1.35}
+.activity{display:flex;align-items:flex-end;gap:4px;height:104px;margin-top:14px}
+.activity .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.activity .col i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--border)}
+.activity .col i.on{background:var(--accent)}
+.activity .col span{font-size:10.5px;color:var(--dim)}
+.weak-row{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:800;margin-top:10px}
+.weak-row .en{width:140px;flex-shrink:0;overflow-wrap:anywhere}
+.weak-row .he{flex:1;color:var(--dim);font-weight:700}
+.weak-row .x{color:var(--coral)} .weak-row .v{color:var(--accent)}
+.search{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:18px;
+  padding:14px 16px;font-weight:800;outline:none;margin-top:16px}
+.search:focus{border-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.filters .count{font-size:14px;font-weight:800;color:var(--dim)}
+.word{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-top:8px}
+.word .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.word .en{font-size:19px;font-weight:900}
+.word .meta{font-size:12.5px;font-weight:800;color:var(--dim)}
+.word .end{margin-inline-start:auto;display:inline-flex;align-items:center;gap:10px}
+.word .x{color:var(--coral);font-weight:900;font-size:14px}
+.word .due{color:var(--amber);font-weight:900;font-size:12.5px}
+.word .he{font-weight:800;margin-top:2px}
+.word .ex{margin:3px 0 0;font-style:italic;color:var(--dim);font-size:14.5px;text-align:left}
+.note{font-size:13px;color:var(--dim);text-align:center;margin-top:18px;line-height:1.6}
+.empty{padding:36px 0;text-align:center;font-weight:800;color:var(--dim)}
+.data-btns{display:grid;gap:10px;margin-top:14px}
+@media(min-width:620px){.data-btns{grid-template-columns:1fr 1fr 1fr}}
+.reset{width:100%;background:none;border:0;color:var(--coral);font-weight:800;font-size:14.5px;padding:12px;margin-top:8px}
+.confirm-row{display:flex;gap:10px;margin-top:12px}
+.confirm-row .btn{flex:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+var WORDS = [{"id": 1, "en": "above", "pos": "adj", "he": "מעל הממוצע, גבוה מ־", "example": "Her grades are ___ average.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 2, "en": "account", "pos": "n", "he": "דוח, תיאור של אירוע", "example": "She gave a detailed ___ of the accident.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 3, "en": "acquire", "pos": "v", "he": "לרכוש, להשיג", "example": "The company plans to ___ a smaller rival.", "mode": "Prod", "family": "acquisition", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 4, "en": "age", "pos": "n", "he": "תקופה היסטורית", "example": "We live in the ___ of artificial intelligence.", "mode": "Rec", "family": "aged", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 5, "en": "agriculture", "pos": "n", "he": "חקלאות", "example": "___ is the main industry in the valley.", "mode": "Prod", "family": "agricultural", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 6, "en": "all of a sudden", "pos": "phrase", "he": "פתאום, בבת אחת", "example": "___ , the lights went out.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 7, "en": "altogether", "pos": "adv", "he": "בסך הכול, לגמרי", "example": "There were fifty people ___ at the party.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 8, "en": "anxious", "pos": "adj", "he": "חרד, מודאג", "example": "He felt ___ before the exam.", "mode": "Prod", "family": "anxiety", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 9, "en": "apparent", "pos": "adj", "he": "ברור, נראה לעין", "example": "It became ___ that he was lying.", "mode": "Prod", "family": "apparently", "familyPosHe": "תואר הפועל", "noCloze": false}, {"id": 10, "en": "appropriate", "pos": "adj", "he": "מתאים, הולם", "example": "Wear ___ clothes for the interview.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 11, "en": "atmosphere", "pos": "n", "he": "אווירה; אטמוספרה", "example": "The restaurant has a warm, friendly ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 12, "en": "automatically", "pos": "adv", "he": "באופן אוטומטי", "example": "The doors open ___ when you approach.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 13, "en": "bad", "pos": "adj", "he": "רקוב, מקולקל (אוכל)", "example": "The milk has gone ___; throw it away.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 14, "en": "be in charge", "pos": "phrase", "he": "להיות אחראי על", "example": "She will ___ of the team while I am away.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 15, "en": "be situated", "pos": "phrase", "he": "להיות ממוקם ב־", "example": "The school happens to ___ next to the park.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 16, "en": "behind", "pos": "prep", "he": "מאחור; בפיגור אחרי אחרים", "example": "He is ___ the rest of the class in maths.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 17, "en": "believe in", "pos": "phrase", "he": "להאמין ב־", "example": "Do you ___ ghosts?", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 18, "en": "blame", "pos": "n", "he": "אשמה", "example": "She took the ___ for the mistake.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 19, "en": "block", "pos": "v", "he": "לחסום, לעצור מעבר", "example": "Fallen trees often ___ the road after storms.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 20, "en": "brilliant", "pos": "adj", "he": "מבריק, גאוני", "example": "She is a ___ scientist.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 21, "en": "bring up", "pos": "phrase", "he": "לגדל ילד; להעלות נושא", "example": "Parents ___ their children with love.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 22, "en": "calculate", "pos": "v", "he": "לחשב", "example": "___ the total cost before you pay.", "mode": "Prod", "family": "calculator", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 23, "en": "clothing", "pos": "n", "he": "ביגוד, לבוש", "example": "Warm ___ is essential in winter.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 24, "en": "competitive", "pos": "adj", "he": "תחרותי", "example": "The job market is very ___.", "mode": "Prod", "family": "competitor", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 25, "en": "contemporary", "pos": "adj", "he": "עכשווי, בן זמננו", "example": "___ art can be hard to understand.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 26, "en": "contest", "pos": "n", "he": "תחרות", "example": "She won the singing ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 27, "en": "continent", "pos": "n", "he": "יבשת", "example": "Africa is a huge ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 28, "en": "copy", "pos": "n", "he": "עותק, גיליון אחד (ספר או עיתון)", "example": "I bought a ___ of the newspaper.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 29, "en": "criterion", "pos": "n", "he": "קריטריון, אמת מידה", "example": "Price is not the only ___ for choosing.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 30, "en": "cut down", "pos": "phrase", "he": "לצמצם, להפחית", "example": "You should ___ on sugar.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 31, "en": "decade", "pos": "n", "he": "עשור, עשר שנים", "example": "Technology changed a lot in the last ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 32, "en": "declare", "pos": "v", "he": "להכריז, להצהיר", "example": "The president will ___ a state of emergency.", "mode": "Rec", "family": "declaration", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 33, "en": "degree", "pos": "n", "he": "תואר אקדמי", "example": "She has a ___ in biology.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 34, "en": "deliver", "pos": "v", "he": "לספק, למסור", "example": "We ___ food to your home within an hour.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 35, "en": "demanding", "pos": "adj", "he": "תובעני, דורש הרבה", "example": "She has a ___ job with long hours.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 36, "en": "detect", "pos": "v", "he": "לגלות, לאתר", "example": "The test can ___ the disease early.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 37, "en": "determine", "pos": "v", "he": "לקבוע, להכריע", "example": "Tests will ___ the cause of the fire.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 38, "en": "differ", "pos": "v", "he": "לחלוק על, לא להסכים", "example": "Experts ___ on this question.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 39, "en": "differ", "pos": "v", "he": "להיות שונה מאוד, להשתנות", "example": "Prices ___ widely from shop to shop.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 40, "en": "disappointed", "pos": "adj", "he": "מאוכזב", "example": "He was ___ with his grade.", "mode": "Prod", "family": "disappointment", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 41, "en": "divide", "pos": "v", "he": "לחלק (בחישוב)", "example": "___ twenty by four to get five.", "mode": "Rec", "family": "division", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 42, "en": "domestic", "pos": "adj", "he": "פנימי, בתוך המדינה; ביתי", "example": "___ flights are cheaper than international ones.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 43, "en": "done", "pos": "adj", "he": "מוכן, גמור, סיים", "example": "Are you ___ with your homework?", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 44, "en": "double", "pos": "v", "he": "להכפיל; כפול", "example": "The price may ___ next year.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 45, "en": "economical", "pos": "adj", "he": "חסכוני", "example": "This car is very ___ on fuel.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 46, "en": "editor", "pos": "n", "he": "עורך (עיתון, ספר)", "example": "The ___ of the newspaper resigned.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 47, "en": "either way", "pos": "phrase", "he": "כך או כך", "example": "___ , we must decide today.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 48, "en": "element", "pos": "n", "he": "יסוד, מרכיב", "example": "Trust is a key ___ of friendship.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 49, "en": "emerge", "pos": "v", "he": "לצוץ, להופיע, להתגלות", "example": "New evidence began to ___ during the trial.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 50, "en": "emotion", "pos": "n", "he": "רגש", "example": "Fear is a powerful ___.", "mode": "Prod", "family": "emotional", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 51, "en": "exception", "pos": "n", "he": "יוצא מן הכלל, חריג", "example": "Everyone came, with the ___ of Dan.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 52, "en": "exchange", "pos": "v", "he": "להחליף, להמיר", "example": "Can I ___ this shirt for a larger size?", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 53, "en": "expected", "pos": "adj", "he": "צפוי", "example": "The ___ arrival time is six in the evening.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 54, "en": "expedition", "pos": "n", "he": "משלחת, מסע מחקר", "example": "They went on an ___ to Antarctica.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 55, "en": "expense", "pos": "n", "he": "הוצאה; על חשבון", "example": "Travel is a big ___ for students.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 56, "en": "export", "pos": "n", "he": "ייצוא", "example": "Oil is the country's main ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 57, "en": "expression", "pos": "n", "he": "ביטוי, מילה או צירוף", "example": "'Break a leg' is a common English ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 58, "en": "extend", "pos": "v", "he": "להאריך (זמן, תקופה)", "example": "They agreed to ___ the deadline by a week.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 59, "en": "extreme", "pos": "adj", "he": "קיצוני", "example": "___ heat can be dangerous.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 60, "en": "further", "pos": "adj", "he": "נוסף; רחוק יותר", "example": "For ___ information, call us.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 61, "en": "fed up", "pos": "phrase", "he": "נמאס לו, שבע", "example": "I am ___ with waiting in lines.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 62, "en": "fetch", "pos": "v", "he": "ללכת ולהביא", "example": "Please ___ me a glass of water.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 63, "en": "final", "pos": "n", "he": "גמר (בתחרות)", "example": "Our team reached the ___ of the cup.", "mode": "Rec", "family": "semi-final", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 64, "en": "fit", "pos": "adj", "he": "בכושר, בריא", "example": "Running every day keeps you ___.", "mode": "Prod", "family": "fitness", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 65, "en": "generation", "pos": "n", "he": "דור", "example": "The younger ___ uses phones all day.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 66, "en": "genuine", "pos": "adj", "he": "אמיתי, כן, לא מזויף", "example": "Is this a ___ diamond?", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 67, "en": "get rid of", "pos": "phrase", "he": "להיפטר מ־", "example": "We need to ___ these old boxes.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 68, "en": "get wrong", "pos": "phrase", "he": "לטעות ב־, להבין לא נכון", "example": "It is easy to ___ the answer under pressure.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 69, "en": "get worse", "pos": "phrase", "he": "להחמיר, להיות גרוע יותר", "example": "The weather will ___ tonight.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 70, "en": "give away", "pos": "phrase", "he": "לחלק בחינם, למסור", "example": "They ___ free samples at the store.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 71, "en": "go out", "pos": "phrase", "he": "לצאת לבלות; לכבות", "example": "We ___ together every Friday night.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 72, "en": "hidden", "pos": "adj", "he": "נסתר, מוסתר", "example": "There is a ___ camera in the room.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 73, "en": "highlight", "pos": "v", "he": "להדגיש, להבליט", "example": "Please ___ the important words in the text.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 74, "en": "historian", "pos": "n", "he": "היסטוריון", "example": "The ___ wrote a book about the war.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 75, "en": "historic", "pos": "adj", "he": "בעל חשיבות היסטורית", "example": "It was a ___ victory for the small country.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 76, "en": "identical", "pos": "adj", "he": "זהה לחלוטין", "example": "The twins wear ___ clothes.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 77, "en": "immigration", "pos": "n", "he": "הגירה לתוך מדינה", "example": "___ has changed the face of the city.", "mode": "Prod", "family": "immigrant", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 78, "en": "import", "pos": "v", "he": "לייבא", "example": "The country must ___ most of its food.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 79, "en": "impress", "pos": "v", "he": "להרשים", "example": "Her speech will ___ the judges.", "mode": "Prod", "family": "impressive", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 80, "en": "impression", "pos": "n", "he": "רושם", "example": "He made a good ___ at the interview.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 81, "en": "incredible", "pos": "adj", "he": "מדהים, לא ייאמן", "example": "The view from the top was ___.", "mode": "Prod", "family": "incredibly", "familyPosHe": "תואר הפועל", "noCloze": false}, {"id": 82, "en": "indoors", "pos": "adv", "he": "בתוך הבית, בפנים", "example": "We stayed ___ because of the rain.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 83, "en": "infection", "pos": "n", "he": "זיהום, דלקת", "example": "Wash the cut well to prevent ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 84, "en": "input", "pos": "n", "he": "קלט; תרומה, דעה", "example": "We need your ___ before we decide.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 85, "en": "inside", "pos": "adv", "he": "בפנים; תחושה פנימית", "example": "Deep ___ , she knew the truth.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 86, "en": "interaction", "pos": "n", "he": "אינטראקציה, יחסי גומלין", "example": "___ between students helps learning.", "mode": "Prod", "family": "interact", "familyPosHe": "פועל", "noCloze": false}, {"id": 87, "en": "interpret", "pos": "v", "he": "לתרגם בעל פה; לפרש", "example": "She will ___ for the visitors from Japan.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 88, "en": "interrupt", "pos": "v", "he": "לקטוע דיבור, להפריע באמצע", "example": "Please do not ___ me while I speak.", "mode": "Prod", "family": "interruption", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 89, "en": "involvement", "pos": "n", "he": "מעורבות", "example": "His ___ in the project helped a lot.", "mode": "Prod", "family": "involved", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 90, "en": "issue", "pos": "n", "he": "נושא, סוגיה", "example": "Climate change is a serious ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 91, "en": "it looks like", "pos": "phrase", "he": "נראה ש־, נדמה ש־", "example": "___ it is going to rain.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 92, "en": "jam", "pos": "n", "he": "פקק תנועה", "example": "We were stuck in a traffic ___ for an hour.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 93, "en": "journalist", "pos": "n", "he": "עיתונאי", "example": "The ___ interviewed the minister.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 94, "en": "judgment", "pos": "n", "he": "שיקול דעת, שיפוט", "example": "Trust her ___; she is very experienced.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 95, "en": "just as", "pos": "phrase", "he": "בדיוק כמו... (בהשוואה)", "example": "He is ___ tall as his brother.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 96, "en": "justice", "pos": "n", "he": "צדק", "example": "The court must deliver ___ to everyone.", "mode": "Prod", "family": "just", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 97, "en": "keen", "pos": "adj", "he": "נלהב, מעוניין מאוד", "example": "She is ___ on sport and trains daily.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 98, "en": "keep", "pos": "v", "he": "לעכב מישהו", "example": "Sorry to ___ you waiting so long.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 99, "en": "kit", "pos": "n", "he": "ערכה, ציוד", "example": "Bring a first-aid ___ on the trip.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 100, "en": "learn", "pos": "v", "he": "לזכור, לשנן בעל פה", "example": "Actors must ___ their lines by heart.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 101, "en": "lecture", "pos": "n", "he": "הרצאה", "example": "We attended a ___ on history.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 102, "en": "light", "pos": "v", "he": "להאיר, להדליק; לאור", "example": "Candles ___ the room softly.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 103, "en": "living", "pos": "n", "he": "פרנסה, מחיה", "example": "He earns a ___ as a driver.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 104, "en": "logical", "pos": "adj", "he": "הגיוני", "example": "That is the only ___ conclusion.", "mode": "Prod", "family": "logic", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 105, "en": "look forward to", "pos": "phrase", "he": "לצפות ל־, לחכות בקוצר רוח", "example": "I ___ seeing you next week.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 106, "en": "lower", "pos": "v", "he": "להנמיך, להוריד", "example": "Please ___ your voice; the baby is sleeping.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 107, "en": "make sense", "pos": "phrase", "he": "להיות הגיוני", "example": "Your explanation does not ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 108, "en": "make up", "pos": "phrase", "he": "להרכיב, להיות מורכב מ־; להמציא", "example": "Women ___ half of the team.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 109, "en": "make up your mind", "pos": "phrase", "he": "להחליט", "example": "You must ___ soon; time is running out.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 110, "en": "mend", "pos": "v", "he": "לתקן", "example": "Can you ___ my bike?", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 111, "en": "mixture", "pos": "n", "he": "תערובת", "example": "Add the ___ to the bowl and stir.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 112, "en": "monthly", "pos": "adj", "he": "חודשי", "example": "She pays a ___ fee for the gym.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 113, "en": "mystery", "pos": "n", "he": "תעלומה, מסתורין", "example": "His disappearance remains a ___.", "mode": "Rec", "family": "mysterious", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 114, "en": "name", "pos": "v", "he": "לנקוב בשמות, לחשוף שמות", "example": "The police refused to ___ the suspects.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 115, "en": "native", "pos": "adj", "he": "ילידי; שפת אם", "example": "English is not her ___ language.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 116, "en": "neither nor", "pos": "phrase", "he": "לא... ולא...", "example": "He speaks neither English nor French.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": true}, {"id": 117, "en": "nightmare", "pos": "n", "he": "סיוט", "example": "I had a terrible ___ last night.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 118, "en": "nonsense", "pos": "n", "he": "שטויות, דברים חסרי היגיון", "example": "Stop talking ___ and be serious!", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 119, "en": "not understand a word", "pos": "phrase", "he": "לא להבין אף מילה", "example": "The lecture was so hard I could not understand a word.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": true}, {"id": 120, "en": "not until", "pos": "phrase", "he": "רק ב־, לא לפני", "example": "___ 1948 was the state founded.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 121, "en": "occupation", "pos": "n", "he": "מקצוע, עיסוק", "example": "Please write your ___ on the form.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 122, "en": "occupy", "pos": "v", "he": "לתפוס מקום או זמן", "example": "The sofa will ___ most of the room.", "mode": "Rec", "family": "occupied", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 123, "en": "oil", "pos": "n", "he": "נפט, דלק", "example": "Prices rose because ___ became expensive.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 124, "en": "on the whole", "pos": "phrase", "he": "בסך הכול, בדרך כלל", "example": "___ , the trip was a success.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 125, "en": "open", "pos": "v", "he": "לפתוח באופן רשמי", "example": "The mayor will ___ the new museum.", "mode": "Prod", "family": "opening", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 126, "en": "operate", "pos": "v", "he": "לנתח (ניתוח רפואי)", "example": "Doctors had to ___ immediately.", "mode": "Prod", "family": "operation", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 127, "en": "organ", "pos": "n", "he": "איבר בגוף", "example": "The heart is a vital ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 128, "en": "organization", "pos": "n", "he": "ארגון; סידור, ארגון של דברים", "example": "She works for a charity ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 129, "en": "outstanding", "pos": "adj", "he": "מצטיין, יוצא דופן", "example": "He is an ___ student.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 130, "en": "part-time", "pos": "adj", "he": "במשרה חלקית", "example": "She has a ___ job after school.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 131, "en": "patient", "pos": "adj", "he": "סבלני", "example": "Be ___; the bus will come soon.", "mode": "Rec", "family": "patience", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 132, "en": "peculiar", "pos": "adj", "he": "מוזר, יוצא דופן", "example": "There was a ___ smell in the room.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 133, "en": "place", "pos": "n", "he": "מקום בתחרות או באוניברסיטה", "example": "She won first ___ in the race.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 134, "en": "point", "pos": "n", "he": "נקודת זמן או מקום מסוימת", "example": "At this ___ , we cannot decide yet.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 135, "en": "point", "pos": "v", "he": "להצביע, לכוון אל", "example": "Do not ___ at people; it is rude.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 136, "en": "position", "pos": "n", "he": "מצב, מעמדו של אדם", "example": "Put yourself in my ___ for a moment.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 137, "en": "potential", "pos": "n", "he": "פוטנציאל, יכולת גלומה", "example": "She has great ___ as a singer.", "mode": "Rec", "family": "potentially", "familyPosHe": "תואר הפועל", "noCloze": false}, {"id": 138, "en": "preference", "pos": "n", "he": "העדפה", "example": "My ___ is tea, not coffee.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 139, "en": "present", "pos": "v", "he": "להעניק או להציג באופן רשמי", "example": "The principal will ___ the prizes.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 140, "en": "pressure", "pos": "n", "he": "לחץ", "example": "Students feel great ___ before exams.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 141, "en": "prime", "pos": "adj", "he": "עיקרי, ראשוני", "example": "Safety is our ___ concern.", "mode": "Prod", "family": "primary", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 142, "en": "principal", "pos": "n", "he": "מנהל בית ספר; ראשי", "example": "The ___ spoke to all the students.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 143, "en": "promote", "pos": "v", "he": "לקדם בעבודה, להעלות בדרגה", "example": "They will ___ her to manager.", "mode": "Prod", "family": "promotion", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 144, "en": "put up with", "pos": "phrase", "he": "לסבול, להשלים עם", "example": "I cannot ___ this noise any longer.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 145, "en": "reach", "pos": "v", "he": "להושיט יד ולהגיע, לגעת", "example": "I cannot ___ the top shelf.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 146, "en": "reason", "pos": "n", "he": "היגיון, שיקול דעת", "example": "Listen to ___; it is too dangerous.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 147, "en": "record", "pos": "v", "he": "לתעד, לשמור מידע", "example": "Please ___ your answers in the table.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 148, "en": "reflect", "pos": "v", "he": "לשקף, להחזיר תמונה", "example": "Mirrors ___ light and images.", "mode": "Rec", "family": "reflection", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 149, "en": "register", "pos": "v", "he": "להירשם", "example": "You must ___ for the course online.", "mode": "Prod", "family": "registration", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 150, "en": "regret", "pos": "v", "he": "להתחרט; חרטה", "example": "I ___ telling him the secret.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 151, "en": "relate", "pos": "v", "he": "לקשר, להיות קשור ל־", "example": "How does this ___ to the topic?", "mode": "Prod", "family": "related", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 152, "en": "relax", "pos": "v", "he": "להירגע, לנוח", "example": "___ and take a deep breath.", "mode": "Prod", "family": "relaxed", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 153, "en": "remark", "pos": "n", "he": "הערה", "example": "He made a rude ___ about her work.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 154, "en": "remote", "pos": "adj", "he": "מרוחק, נידח", "example": "They live in a ___ village in the mountains.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 155, "en": "replace", "pos": "v", "he": "להחליף", "example": "We need to ___ the broken window.", "mode": "Prod", "family": "replacement", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 156, "en": "rescue", "pos": "v", "he": "להציל, לחלץ", "example": "A helicopter came to ___ them.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 157, "en": "respect", "pos": "v", "he": "לכבד; כבוד", "example": "Students must ___ their teachers.", "mode": "Rec", "family": "respectable", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 158, "en": "retire", "pos": "v", "he": "לפרוש מעבודה, לצאת לגמלאות", "example": "He plans to ___ at sixty-seven.", "mode": "Prod", "family": "retirement", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 159, "en": "right", "pos": "adj", "he": "נכון מבחינה מוסרית, צודק", "example": "It is not ___ to lie.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 160, "en": "role", "pos": "n", "he": "תפקיד", "example": "Teachers play an important ___ in society.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 161, "en": "room", "pos": "n", "he": "מקום, מרחב פנוי", "example": "There is no ___ for another chair.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 162, "en": "rough", "pos": "adj", "he": "בערך, לא מדויק", "example": "Give me a ___ idea of the price.", "mode": "Rec", "family": "roughly", "familyPosHe": "תואר הפועל", "noCloze": false}, {"id": 163, "en": "rule", "pos": "n", "he": "חוק, כלל", "example": "It is against the ___ to cheat.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 164, "en": "rule", "pos": "v", "he": "לשלוט, למשול", "example": "Who will ___ the country after the king?", "mode": "Rec", "family": "ruler", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 165, "en": "run", "pos": "v", "he": "לנהל עסק", "example": "They ___ a small family business.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 166, "en": "rush", "pos": "v", "he": "למהר, להזדרז", "example": "Do not ___; we have plenty of time.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 167, "en": "satisfy", "pos": "v", "he": "לספק, לענות על צורך", "example": "The small meal did not ___ my hunger.", "mode": "Prod", "family": "satisfaction", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 168, "en": "scale", "pos": "n", "he": "קנה מידה, היקף", "example": "The map is drawn to ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 169, "en": "scene", "pos": "n", "he": "סצנה, מערכה במחזה או בסרט", "example": "My favourite ___ is at the end of the film.", "mode": "Rec", "family": "scenery", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 170, "en": "schedule", "pos": "n", "he": "לוח זמנים", "example": "Check the train ___ before we leave.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 171, "en": "sensitive", "pos": "adj", "he": "רגיש", "example": "She is very ___ to criticism.", "mode": "Prod", "family": "sensitivity", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 172, "en": "service", "pos": "n", "he": "שירות ממשלתי; שירות למען החברה", "example": "He did military ___ for three years.", "mode": "Prod", "family": "serve", "familyPosHe": "פועל", "noCloze": false}, {"id": 173, "en": "set", "pos": "adj", "he": "קבוע, נקבע מראש", "example": "The date is ___ and cannot be changed.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 174, "en": "setting", "pos": "n", "he": "רקע ומקום התרחשות (ספר או סרט)", "example": "The ___ of the novel is London.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 175, "en": "shortly", "pos": "adv", "he": "בקרוב, בעוד זמן קצר", "example": "The train will arrive ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 176, "en": "shut down", "pos": "phrase", "he": "לסגור, לכבות", "example": "Please ___ the computer before leaving.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 177, "en": "similarity", "pos": "n", "he": "דמיון", "example": "There is a strong ___ between the two brothers.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 178, "en": "slow down", "pos": "phrase", "he": "להאט", "example": "___ ! You are driving too fast.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 179, "en": "so-called", "pos": "adj", "he": "מה שנקרא, כביכול", "example": "The ___ experts turned out to be wrong.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 180, "en": "society", "pos": "n", "he": "אגודה, מועדון, ארגון", "example": "She joined the school drama ___.", "mode": "Rec", "family": "social", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 181, "en": "sooner or later", "pos": "phrase", "he": "במוקדם או במאוחר", "example": "___ , the truth will come out.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 182, "en": "spectacular", "pos": "adj", "he": "מרהיב, מדהים", "example": "The fireworks were absolutely ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 183, "en": "speech", "pos": "n", "he": "נאום רשמי", "example": "The president gave a ___ to the nation.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 184, "en": "spoil", "pos": "v", "he": "לקלקל, להרוס", "example": "Rain will ___ the picnic.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 185, "en": "start off", "pos": "phrase", "he": "להתחיל", "example": "Let us ___ with an easy question.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 186, "en": "style", "pos": "n", "he": "סגנון, שיטה אישית", "example": "I like her writing ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 187, "en": "sum up", "pos": "phrase", "he": "לסכם", "example": "To ___ , the plan worked well.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 188, "en": "summary", "pos": "n", "he": "סיכום", "example": "Write a short ___ of the text.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 189, "en": "support", "pos": "v", "he": "לתמוך, לעודד; לפרנס", "example": "Fans ___ their team loudly.", "mode": "Prod", "family": "supporter", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 190, "en": "survive", "pos": "v", "he": "לשרוד", "example": "Few plants can ___ in the desert.", "mode": "Prod", "family": "survival", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 191, "en": "take into account", "pos": "phrase", "he": "להתחשב ב־, לקחת בחשבון", "example": "___ the weather when you plan the trip.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 192, "en": "take part", "pos": "phrase", "he": "להשתתף", "example": "Many students ___ in the contest.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 193, "en": "take place", "pos": "phrase", "he": "להתקיים, להתרחש", "example": "The meeting will ___ tomorrow.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 194, "en": "take the opportunity to", "pos": "phrase", "he": "לנצל את ההזדמנות ל־", "example": "I would like to ___ thank you all.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 195, "en": "take seriously", "pos": "phrase", "he": "להתייחס ברצינות ל־", "example": "You must take this warning seriously.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": true}, {"id": 196, "en": "take responsibility for", "pos": "phrase", "he": "לקחת אחריות על", "example": "He refused to ___ the accident.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 197, "en": "the headlines", "pos": "phrase", "he": "כותרות העיתונים", "example": "The story made ___ today.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 198, "en": "the heart of", "pos": "phrase", "he": "לב העניין, המרכז של", "example": "We finally reached ___ the city.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 199, "en": "the main thing", "pos": "phrase", "he": "הדבר העיקרי", "example": "___ is to stay calm.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 200, "en": "the reality of", "pos": "phrase", "he": "המציאות של", "example": "___ life is harder than the dream.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 201, "en": "theme", "pos": "n", "he": "נושא מרכזי, רעיון מרכזי", "example": "Love is the main ___ of the poem.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 202, "en": "to", "pos": "prep", "he": "עד ל־ (טווח)", "example": "Prices range from ten ___ fifty shekels.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 203, "en": "to start with", "pos": "phrase", "he": "קודם כול, בתור התחלה", "example": "___ , we need a clear plan.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 204, "en": "treasure", "pos": "n", "he": "אוצר", "example": "The pirates buried their ___ on the island.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 205, "en": "try", "pos": "n", "he": "ניסיון", "example": "Give it a ___; you might succeed.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 206, "en": "turn", "pos": "n", "he": "תור; הזדמנות", "example": "It is your ___ to play.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 207, "en": "uncomfortable", "pos": "adj", "he": "לא נוח", "example": "These shoes are very ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 208, "en": "underneath", "pos": "prep", "he": "מתחת ל־", "example": "The cat hid ___ the bed.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 209, "en": "understand", "pos": "v", "he": "להבין רגשות, להזדהות", "example": "I ___ exactly how you feel.", "mode": "Prod", "family": "understanding", "familyPosHe": "שם עצם", "noCloze": false}, {"id": 210, "en": "undo", "pos": "v", "he": "לבטל, לפתוח קשר", "example": "Can you ___ this knot for me?", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 211, "en": "unemployed", "pos": "adj", "he": "מובטל, ללא עבודה", "example": "He has been ___ for months.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 212, "en": "unexpected", "pos": "adj", "he": "בלתי צפוי", "example": "Her visit was completely ___.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 213, "en": "up-to-date", "pos": "adj", "he": "מעודכן, עדכני", "example": "Keep your information ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 214, "en": "urgent", "pos": "adj", "he": "דחוף", "example": "This is an ___ message for you.", "mode": "Prod", "family": "urgently", "familyPosHe": "תואר הפועל", "noCloze": false}, {"id": 215, "en": "use up", "pos": "phrase", "he": "לגמור, לנצל עד תום", "example": "Do not ___ all the milk.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 216, "en": "virtual reality", "pos": "n", "he": "מציאות מדומה", "example": "___ games feel very real.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 217, "en": "vowel", "pos": "n", "he": "תנועה (אות ניקוד באנגלית)", "example": "The letter A is a ___.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 218, "en": "waste", "pos": "v", "he": "לבזבז, להשתמש יותר מדי", "example": "Do not ___ water.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 219, "en": "wealth", "pos": "n", "he": "עושר", "example": "Health is more important than ___.", "mode": "Prod", "family": "wealthy", "familyPosHe": "שם תואר", "noCloze": false}, {"id": 220, "en": "welcome", "pos": "v", "he": "לקבל בברכה, לתמוך ב־; רצוי", "example": "We ___ new ideas in this class.", "mode": "Prod", "family": null, "familyPosHe": null, "noCloze": false}, {"id": 221, "en": "wherever", "pos": "adv", "he": "בכל מקום ש־, לאן ש־", "example": "Sit ___ you like.", "mode": "Rec", "family": null, "familyPosHe": null, "noCloze": false}];
+var DAY = 86400000;
+var STORE_KEY = "band3-listb-v1";
+var TYPE_HE = {meaning:"פירוש מאנגלית לעברית",reverse:"מעברית לאנגלית",cloze:"השלמה במשפט",family:"משפחות מילים",typing:"כתיב והפקה מהזיכרון"};
+var TYPE_TIP = {
+  meaning:"קרא את המילה בתוך משפט דוגמה, לא לבד. ההקשר נועל את הפירוש.",
+  reverse:"כסה את האנגלית ונסה לשלוף אותה מהעברית בקול. שליפה קשה יותר מזיהוי, וזה בדיוק מה שהמבחן דורש.",
+  cloze:"לפני שבוחרים, תרגם את המשפט כולו ושאל איזו מילה מתאימה לדקדוק ולמשמעות גם יחד.",
+  family:"למד כל מילה עם המשפחה שלה: פועל, שם עצם, שם תואר. במבחן שואלים על הצורה, לא רק על הפירוש.",
+  typing:"כתוב את המילים הקשות שלוש פעמים מהזיכרון. טעויות כתיב חוזרות על עצמן עד שכותבים אותן נכון ביד."
+};
+var MODES = [
+  {id:"smart",tag:"מומלץ",cls:"",title:"מבחן חכם",desc:"המשחק בוחר לפי הטעויות, החזרות והמילים החדשות שלך"},
+  {id:"mistakes",tag:"תיקון ממוקד",cls:"warm",title:"רק טעויות",desc:"סבב ממוקד במילים שטעית בהן עד שהן ננעלות"},
+  {id:"new",tag:"מתקדמים",cls:"",title:"מילים חדשות",desc:"מתקדמים ברשימה למילים שעוד לא פגשת"},
+  {id:"exam",tag:"הכי קשה",cls:"hot",title:"מבחן מלא קשה",desc:"שעון קצר, כתיב מהזיכרון, והטעויות הישנות בפנים"}
+];
+var MODE_HE = {smart:"מבחן חכם",mistakes:"רק טעויות",new:"מילים חדשות",exam:"מבחן מלא"};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function isLatin(s){return /[a-zA-Z]/.test(s) && !/[֐-׿]/.test(s);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function norm(s){return String(s||"").toLowerCase().trim().replace(/[.,!?;:'"״׳]/g,"").replace(/\s+/g," ");}
+function wordById(id){for(var i=0;i<WORDS.length;i++)if(WORDS[i].id===id)return WORDS[i];return null;}
+
+/* ---------- state, saved in this browser ---------- */
+function freshState(){return {progress:{},attempts:[],sessions:[],nextSession:1};}
+var state = freshState();
+var storageOK = true;
+try{
+  var raw = window.localStorage.getItem(STORE_KEY);
+  if(raw){var parsed = JSON.parse(raw); if(parsed && parsed.progress) state = parsed;}
+}catch(e){ storageOK = false; }
+function save(){
+  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ storageOK = false; }
+}
+
+/* ---------- learning engine ---------- */
+function masteryOf(p){
+  if(!p || !p.seen) return 0;
+  if(p.intervalDays>=30 && p.streak>=4) return 5;
+  if(p.intervalDays>=14 && p.streak>=3) return 4;
+  if(p.intervalDays>=6 && p.streak>=2) return 3;
+  if(p.correct>p.wrong) return 2;
+  return 1;
+}
+function expectedFor(word,qtype){
+  if(qtype==="meaning") return word.he;
+  if(qtype==="family") return word.family || word.en;
+  return word.en;
+}
+function distractors(word,qtype){
+  function key(w){return qtype==="meaning"?w.he:(qtype==="family"?(w.family||""):w.en);}
+  var target=key(word);
+  var pool=WORDS.filter(function(w){return w.id!==word.id && key(w) && key(w)!==target;});
+  var scored=pool.map(function(w){
+    var s=Math.random()*2;
+    if(w.pos===word.pos)s+=3;
+    if(qtype==="family" && w.familyPosHe===word.familyPosHe)s+=4;
+    if(Math.abs(key(w).length-target.length)<=3)s+=1.5;
+    if(key(w)[0]===target[0])s+=1;
+    return {v:key(w),s:s};
+  }).sort(function(a,b){return b.s-a.s;});
+  var out=[];
+  for(var i=0;i<scored.length && out.length<3;i++) if(out.indexOf(scored[i].v)<0) out.push(scored[i].v);
+  return out;
+}
+function pickQType(word,mode){
+  var r=Math.random();
+  var canType = word.en.length<=24 && word.en.indexOf("your")<0;
+  if(mode==="exam"){
+    if(word.family && r<0.20) return "family";
+    if(canType && r<0.55) return "typing";
+    if(!word.noCloze && r<0.85) return "cloze";
+    return r<0.93 ? "reverse" : "meaning";
+  }
+  if(word.family && r<0.18) return "family";
+  if(canType && word.mode==="Prod" && r<0.42) return "typing";
+  if(!word.noCloze && r<0.68) return "cloze";
+  return r<0.84 ? "reverse" : "meaning";
+}
+function makeQuestion(word,mode,isRetry){
+  var qtype=pickQType(word,mode);
+  var q={wordId:word.id,qtype:qtype,isRetryOfMistake:isRetry,options:[]};
+  if(qtype==="meaning"){q.prompt=word.en;q.sub=word.pos+" · מה הפירוש המדויק?";q.options=shuffle([word.he].concat(distractors(word,qtype)));}
+  else if(qtype==="reverse"){q.prompt=word.he;q.sub="איך אומרים את זה באנגלית?";q.options=shuffle([word.en].concat(distractors(word,qtype)));}
+  else if(qtype==="cloze"){q.prompt=word.example;q.sub=(mode==="exam"?"השלם את החסר":"השלם את החסר · רמז: "+word.he);q.options=shuffle([word.en].concat(distractors(word,qtype)));}
+  else if(qtype==="family"){
+    var form={"שם עצם":"שם העצם","שם תואר":"שם התואר","תואר הפועל":"תואר הפועל","פועל":"הפועל"}[word.familyPosHe||""]||"המשפחה";
+    q.prompt=word.en;q.sub="מהי צורת "+form+" של המילה?";
+    q.options=shuffle([(word.family||word.en)].concat(distractors(word,qtype)));
+  }
+  else {q.prompt=word.he;q.sub=word.noCloze?"כתוב באנגלית, בלי טעויות כתיב":"כתוב באנגלית · "+word.example;}
+  return q;
+}
+function startSession(mode,length){
+  var now=Date.now(), note="";
+  function weight(w){
+    var p=state.progress[w.id];
+    if(!p) return mode==="new"?100:30;
+    var s=5;
+    if(p.dueAt<=now)s+=40;
+    s+=p.wrong*18+p.lapses*12;
+    s-=masteryOf(p)*9;
+    if(mode==="new")s-=60;
+    return Math.max(1,s);
+  }
+  var candidates=WORDS.slice();
+  if(mode==="mistakes"){
+    var withM=candidates.filter(function(w){var p=state.progress[w.id];return p&&p.wrong>0;});
+    if(withM.length>=5)candidates=withM;
+    else note="עוד אין מספיק טעויות שמורות, אז הסבב מעורבב עם מילים חלשות וחדשות.";
+  }
+  if(mode==="new"){
+    var unseen=candidates.filter(function(w){return !state.progress[w.id];});
+    if(unseen.length>=5)candidates=unseen;
+    else note="כמעט סיימת את כל הרשימה. הסבב כולל גם חזרות.";
+  }
+  var pool=candidates.map(function(w){return {w:w,key:weight(w)*(0.45+Math.random())};})
+                     .sort(function(a,b){return b.key-a.key;});
+  var picked=[];
+  for(var i=0;i<pool.length && picked.length<length;i++) picked.push(pool[i].w);
+  if(mode==="exam"){
+    var mistakes=WORDS.filter(function(w){var p=state.progress[w.id];return p&&p.wrong>0&&picked.indexOf(w)<0;});
+    var want=Math.min(mistakes.length,Math.floor(length*0.4));
+    for(var k=0;k<want;k++){
+      var m=mistakes[Math.floor(Math.random()*mistakes.length)];
+      if(m && picked.indexOf(m)<0) picked[picked.length-1-k]=m;
+    }
+  }
+  var session={id:state.nextSession++,mode:mode,startedAt:now,finishedAt:0,total:picked.length,correct:0,score:0};
+  state.sessions.push(session); save();
+  var questions=shuffle(picked).map(function(w){
+    var p=state.progress[w.id];
+    return makeQuestion(w,mode,!!(p&&p.wrong>0));
+  });
+  return {sessionId:session.id,note:note,questions:questions};
+}
+function submitAnswer(sessionId,wordId,qtype,given,ms){
+  var word=wordById(wordId);
+  var expected=expectedFor(word,qtype);
+  var correct = norm(given)===norm(expected);
+  if(!correct && qtype==="typing" && word.en==="further" && norm(given)==="farther") correct=true;
+  if(!correct && qtype==="typing" && norm(given)===norm(word.en.replace(/^the /,""))) correct=true;
+  var now=Date.now();
+  var p=state.progress[word.id]||{seen:0,correct:0,wrong:0,lapses:0,streak:0,ease:2.5,intervalDays:0,dueAt:0,lastAt:0,lastWrongAt:0};
+  var ease=p.ease, intervalDays=p.intervalDays;
+  if(correct){
+    var fast=ms>0&&ms<6000;
+    ease=Math.min(2.9,ease+(fast?0.08:0.03));
+    intervalDays = p.streak===0?1:(p.streak===1?3:Math.min(60,Math.max(6,intervalDays*ease)));
+  }else{
+    ease=Math.max(1.3,ease-0.25);
+    intervalDays=0;
+  }
+  var updated={seen:p.seen+1,correct:p.correct+(correct?1:0),wrong:p.wrong+(correct?0:1),
+    lapses:p.lapses+(correct?0:1),streak:correct?p.streak+1:0,ease:ease,intervalDays:intervalDays,
+    dueAt:correct?now+intervalDays*DAY:now+10*60000,lastAt:now,lastWrongAt:correct?p.lastWrongAt:now};
+  state.progress[word.id]=updated;
+  state.attempts.push({sessionId:sessionId,wordId:word.id,qtype:qtype,correct:correct?1:0,given:String(given||"").slice(0,200),ms:ms,at:now});
+  if(state.attempts.length>20000) state.attempts=state.attempts.slice(-20000);
+  save();
+  return {correct:correct,expected:expected,en:word.en,he:word.he,
+    exampleFilled:word.example.replace("___",word.en),
+    family:word.family?(word.family+" ("+(word.familyPosHe||"")+")"):"",
+    mastery:masteryOf(updated),nextDueDays:correct?Math.round(intervalDays*10)/10:0};
+}
+function finishSession(sessionId){
+  var rows=state.attempts.filter(function(a){return a.sessionId===sessionId;});
+  var total=rows.length;
+  var correct=rows.filter(function(a){return a.correct===1;}).length;
+  var score=total?Math.round(correct/total*100):0;
+  var grade=score>=95?"מצוין":score>=85?"טוב מאוד":score>=70?"טוב":score>=55?"כמעט שם":score>=40?"צריך חיזוק":"מתחילים לבנות";
+  var verdict=score>=85?"שליטה חזקה. עכשיו האתגר הוא לשמור אותה לאורך זמן עם חזרות מרווחות."
+    :score>=70?"בסיס טוב. הטעויות שלמטה הן בדיוק מה שמפריד בינך לבין ציון גבוה."
+    :score>=55?"יש ידע, אבל הוא עוד לא יציב. חזרה ממוקדת על הטעויות תעלה את הציון מהר."
+    :"זה שלב הבנייה. כל טעות כאן נשמרת ותחזור אליך עד שתינעל. ככה בדיוק לומדים.";
+  var byTypeMap={}, order=[];
+  rows.forEach(function(r){
+    if(!byTypeMap[r.qtype]){byTypeMap[r.qtype]={label:TYPE_HE[r.qtype]||r.qtype,total:0,correct:0};order.push(r.qtype);}
+    byTypeMap[r.qtype].total++; if(r.correct===1)byTypeMap[r.qtype].correct++;
+  });
+  var byType=order.map(function(q){return byTypeMap[q];});
+  var seenM={}, mistakes=[];
+  rows.forEach(function(r){
+    if(r.correct===1||seenM[r.wordId])return;
+    seenM[r.wordId]=1;
+    var w=wordById(r.wordId);
+    if(w)mistakes.push({en:w.en,he:w.he,given:r.given||"(נגמר הזמן)",exampleFilled:w.example.replace("___",w.en)});
+  });
+  var tips=[];
+  var weakest=null;
+  order.forEach(function(q){
+    var v=byTypeMap[q];
+    if(v.total>=3 && (!weakest || v.correct/v.total < weakest.v.correct/weakest.v.total)) weakest={q:q,v:v};
+  });
+  if(weakest && weakest.v.correct/weakest.v.total<0.85)
+    tips.push("איפה להשתפר: "+TYPE_HE[weakest.q]+" ("+weakest.v.correct+"/"+weakest.v.total+"). "+TYPE_TIP[weakest.q]);
+  if(mistakes.length>0){
+    tips.push(mistakes.length+" מילים שטעית בהן נשמרו בזיכרון המשחק. הן יחזרו בסבב הבא ובמבחן, במרווחים הולכים וגדלים, עד שתענה עליהן נכון שלוש פעמים ברצף.");
+    tips.push("איך לתרגל: קרא כל טעות בקול עם המשפט שלה, כסה את האנגלית ונסה לשלוף אותה מהעברית. אחר כך שחק סבב 'רק טעויות'.");
+  }else{
+    tips.push("סבב נקי בלי טעויות. העלה רמה: מבחן מלא עם שעון, או מילים חדשות מהרשימה.");
+  }
+  tips.push("לאורך זמן: 20 שאלות ביום מנצחות 200 שאלות פעם בשבוע. החזרות המרווחות עושות את העבודה.");
+  for(var i=0;i<state.sessions.length;i++){
+    if(state.sessions[i].id===sessionId){
+      state.sessions[i].finishedAt=Date.now();
+      state.sessions[i].total=total; state.sessions[i].correct=correct; state.sessions[i].score=score;
+    }
+  }
+  save();
+  return {total:total,correct:correct,score:score,grade:grade,verdict:verdict,byType:byType,mistakes:mistakes,tips:tips};
+}
+function dashboard(){
+  var now=Date.now(), mastered=0, dueNow=0, mistakeWords=0, seen=0;
+  Object.keys(state.progress).forEach(function(id){
+    var p=state.progress[id]; seen++;
+    if(masteryOf(p)>=4)mastered++;
+    if(p.dueAt<=now && p.seen>0)dueNow++;
+    if(p.wrong>0 && masteryOf(p)<4)mistakeWords++;
+  });
+  var attempts=state.attempts;
+  var correctTotal=attempts.filter(function(a){return a.correct===1;}).length;
+  var byTypeMap={}, order=[];
+  attempts.forEach(function(a){
+    if(!byTypeMap[a.qtype]){byTypeMap[a.qtype]={qtype:a.qtype,label:TYPE_HE[a.qtype]||a.qtype,total:0,correct:0};order.push(a.qtype);}
+    byTypeMap[a.qtype].total++; if(a.correct===1)byTypeMap[a.qtype].correct++;
+  });
+  var byType=order.map(function(q){return byTypeMap[q];})
+    .sort(function(a,b){return a.correct/Math.max(1,a.total)-b.correct/Math.max(1,b.total);});
+  var weak=Object.keys(state.progress).map(function(id){
+      var p=state.progress[id], w=wordById(Number(id));
+      return w?{en:w.en,he:w.he,wrong:p.wrong,correct:p.correct,mastery:masteryOf(p)}:null;
+    }).filter(function(w){return w&&w.wrong>0;})
+    .sort(function(a,b){return (b.wrong-b.correct*0.5)-(a.wrong-a.correct*0.5);}).slice(0,12);
+  var recent=state.sessions.filter(function(s){return s.finishedAt;}).slice(-8).reverse()
+    .map(function(s){return {id:s.id,mode:s.mode,at:s.finishedAt,total:s.total,correct:s.correct,score:s.score};});
+  var activity=[];
+  for(var i=13;i>=0;i--){
+    var d=new Date(now-i*DAY), key=d.toISOString().slice(0,10);
+    var dayA=attempts.filter(function(a){return new Date(a.at).toISOString().slice(0,10)===key;});
+    activity.push({day:key,count:dayA.length,correct:dayA.filter(function(a){return a.correct===1;}).length});
+  }
+  var streakDays=0;
+  for(var j=activity.length-1;j>=0;j--){
+    if(activity[j].count>0)streakDays++;
+    else if(j===activity.length-1)continue;
+    else break;
+  }
+  var xp=correctTotal*10+mastered*50;
+  var weakest=byType[0], steps=[], headline;
+  if(attempts.length===0){
+    headline="מתחילים מהבסיס: מבחן חכם ראשון ימפה מה אתה כבר יודע";
+    steps.push("שחק סבב חכם של 20 שאלות. המשחק ילמד מהטעויות ויבנה לך תכנית.");
+    steps.push("אחרי הסבב הראשון, הטעויות יחזרו אליך שוב ושוב עד שיינעלו.");
+    steps.push("יעד יומי טוב: 20 שאלות ביום, כל יום. עקביות מנצחת מרתון של פעם בשבוע.");
+  }else{
+    headline=dueNow>0?("יש "+dueNow+" מילים שמחכות לחזרה עכשיו"):"אין חזרות דחופות. זמן להתקדם למילים חדשות";
+    if(mistakeWords>0)steps.push("יש לך "+mistakeWords+" מילים שטעית בהן ועוד לא ננעלו. סבב 'רק טעויות' הוא הדרך המהירה לסגור אותן.");
+    if(weakest&&weakest.total>=5){
+      var pct=Math.round(weakest.correct/weakest.total*100);
+      steps.push("החולשה הגדולה שלך: "+weakest.label+" ("+pct+"% הצלחה). "+TYPE_TIP[weakest.qtype]);
+    }
+    if(WORDS.length-seen>0)steps.push("עוד "+(WORDS.length-seen)+" מילים מהרשימה לא פגשת. שלב סבב מילים חדשות כל יום שני.");
+    steps.push("קצב מומלץ: סבב אחד בבוקר וסבב חזרה בערב. מילה שנענית נכון שלוש פעמים במרווחים גדלים כמעט לא נשכחת.");
+  }
+  return {totalWords:WORDS.length,seen:seen,mastered:mastered,learning:seen-mastered,
+    unseen:WORDS.length-seen,dueNow:dueNow,mistakeWords:mistakeWords,
+    totalAttempts:attempts.length,accuracy:attempts.length?Math.round(correctTotal/attempts.length*100):0,
+    xp:xp,level:1+Math.floor(xp/500),streakDays:streakDays,weak:weak,byType:byType,
+    recent:recent,activity:activity,plan:{headline:headline,steps:steps}};
+}
+
+/* ---------- UI ---------- */
+var ui={tab:"game",mode:"smart",length:20,sessionId:null,queue:[],idx:0,note:"",
+  feedback:null,picked:"",typed:"",score:{correct:0,total:0,streak:0},summary:null,
+  timeLeft:25,requeued:{},search:"",filter:"all",confirmReset:false,importMsg:""};
+var timerId=null, startedAt=0, submitted=false;
+var app=document.getElementById("app");
+
+function currentQ(){return ui.queue[ui.idx]||null;}
+function timeLimit(){
+  var q=currentQ();
+  if(q&&q.qtype==="typing")return 35;
+  return ui.mode==="exam"?18:25;
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function startTimer(){
+  stopTimer();
+  ui.timeLeft=timeLimit();
+  startedAt=Date.now();
+  timerId=setInterval(function(){
+    ui.timeLeft--;
+    var el=document.getElementById("timer-num");
+    var bar=document.getElementById("timer-bar");
+    if(el){el.textContent=ui.timeLeft;el.className="timer mono"+(ui.timeLeft<=5?" low":"");}
+    if(bar){bar.style.width=Math.max(0,ui.timeLeft/timeLimit()*100)+"%";
+      bar.parentNode.className="bar "+(ui.timeLeft<=5?"coral":"amber");}
+    if(ui.timeLeft<=0){stopTimer();answer("");}
+  },1000);
+}
+function bar(pct,cls){
+  return '<div class="bar '+(cls||"")+'"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div>';
+}
+function dots(level){
+  var h='<span class="dots" aria-label="רמת שליטה '+level+' מתוך 5">';
+  for(var i=1;i<=5;i++)h+='<i class="'+(i<=level?"on":"")+'"></i>';
+  return h+"</span>";
+}
+function render(){
+  var d=dashboard();
+  var playing=ui.sessionId!==null && currentQ() && !ui.summary;
+  var h="";
+  h+='<div class="chips">'
+    +'<span class="chip">רמה '+d.level+' · '+d.xp+' XP</span>'
+    +'<span class="chip amber">רצף '+d.streakDays+' ימים</span>'
+    +'<span class="chip">דיוק '+d.accuracy+'%</span>'
+    +'<span class="chip">ננעלו '+d.mastered+'/'+d.totalWords+'</span>'
+    +(d.dueNow>0?'<span class="chip coral">'+d.dueNow+' חזרות מחכות</span>':"")
+    +'</div>';
+  h+='<h1>Band III <span class="accent">Core I · List B</span></h1>'
+    +'<p class="sub">כל הרשימה, '+d.totalWords+' מילים וביטויים. משחק קשה שזוכר טעויות ומחזיר אותן עד שהן ננעלות.</p>';
+  h+='<div class="tabs" role="tablist" aria-label="לשוניות">'
+    +[["game","משחק"],["progress","ההתקדמות שלי"],["list","כל הרשימה"]].map(function(t){
+        return '<button role="tab" aria-selected="'+(ui.tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+'</button>';
+      }).join("")+'</div>';
+  if(ui.tab==="game"){
+    if(playing)h+=viewQuestion();
+    else if(ui.summary)h+=viewSummary();
+    else h+=viewHome(d);
+  }else if(ui.tab==="progress"){
+    h+=viewProgress(d);
+  }else{
+    h+=viewList();
+  }
+  app.innerHTML=h;
+  bind(d,playing);
+}
+function viewHome(d){
+  var h='<section class="card"><h2>התכנית שלך</h2>'
+    +'<p class="plan-head">'+esc(d.plan.headline)+'</p>'
+    +'<ul class="tips">'+d.plan.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul>'
+    +'<div class="bar-row"><span>התקדמות ברשימה</span>'+bar(d.seen/d.totalWords*100)+'<span class="mono">'+d.seen+'/'+d.totalWords+'</span></div>'
+    +'<div class="bar-row"><span>מילים שננעלו</span>'+bar(d.mastered/d.totalWords*100,"amber")+'<span class="mono">'+d.mastered+'</span></div>'
+    +'</section>';
+  h+='<div class="len-row" role="group" aria-label="אורך סבב"><span class="lbl">שאלות בסבב:</span>'
+    +[10,20,30].map(function(n){
+        return '<button class="pill" data-len="'+n+'" aria-pressed="'+(ui.length===n)+'">'+n+'</button>';
+      }).join("")
+    +(d.dueNow>0?'<span class="due-note">'+d.dueNow+' חזרות מחכות</span>':"")
+    +'</div>';
+  h+='<div class="modes">'+MODES.map(function(m){
+      return '<button class="mode '+m.cls+'" data-mode="'+m.id+'">'
+        +'<span class="tag">'+m.tag+'</span>'
+        +'<div class="t">'+m.title+'</div><div class="d">'+m.desc+'</div>'
+        +(m.id==="mistakes"&&d.mistakeWords>0?'<div class="badge">'+d.mistakeWords+' מילים מחכות לתיקון</div>':"")
+        +'</button>';
+    }).join("")+'</div>';
+  if(d.weak.length>0){
+    h+='<h2 class="sec">המילים שהכי מפילות אותך</h2><div class="weak-chips">'
+      +d.weak.slice(0,8).map(function(w){
+          return '<span><bdi dir="ltr" class="mono">'+esc(w.en)+'</bdi> · '+esc(w.he)+' <span class="x">✗'+w.wrong+'</span></span>';
+        }).join("")+'</div>';
+  }
+  if(d.recent.length>0){
+    h+='<h2 class="sec">סבבים אחרונים</h2>'+d.recent.map(function(r){
+        var when=new Date(r.at).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"});
+        return '<div class="recent-row"><span>'+(MODE_HE[r.mode]||r.mode)+'</span>'
+          +'<span class="when">'+when+'</span>'+bar(r.score,r.score>=70?"":"coral")
+          +'<span class="sc mono">'+r.score+'</span><span class="when">'+r.correct+'/'+r.total+'</span></div>';
+      }).join("");
+  }
+  return h;
+}
+function viewQuestion(){
+  var q=currentQ();
+  var h="<section>";
+  if(ui.note&&ui.idx===0)h+='<div class="card" style="padding:14px 18px">'+esc(ui.note)+'</div>';
+  h+='<div class="qmeta"><span>שאלה '+Math.min(ui.idx+1,ui.queue.length)+'/'+ui.queue.length+'</span>'
+    +bar(ui.idx/ui.queue.length*100)
+    +'<span class="ok">✓ '+ui.score.correct+'</span>'
+    +(ui.score.streak>=3?'<span class="streak">רצף x'+ui.score.streak+'</span>':"")
+    +'<span class="timer mono'+(ui.timeLeft<=5?" low":"")+'" id="timer-num" aria-label="זמן שנותר">'+ui.timeLeft+'</span></div>'
+    +'<div style="margin-top:8px"><div class="bar '+(ui.timeLeft<=5?"coral":"amber")+'"><i id="timer-bar" style="width:'+(ui.timeLeft/timeLimit()*100)+'%"></i></div></div>';
+  var latin=isLatin(q.prompt);
+  h+='<div class="qcard">'
+    +(q.isRetryOfMistake?'<div class="retry">מילה שטעית בה בעבר. הפעם נועלים אותה</div>':"")
+    +'<div dir="'+(latin?"ltr":"rtl")+'" class="prompt'+(q.qtype==="cloze"?" cloze":"")+(latin?" latin":"")+'">'+esc(q.prompt)+'</div>'
+    +'<div dir="'+(isLatin(q.sub)?"ltr":"rtl")+'" class="qsub">'+esc(q.sub)+'</div>'
+    +'</div>';
+  if(q.options.length>0){
+    h+='<div class="options">'+q.options.map(function(opt){
+        var cls="opt"+(isLatin(opt)?" latin":"");
+        var mark="";
+        if(ui.feedback&&opt===ui.feedback.expected){cls+=" right";mark=" ✓";}
+        else if(ui.feedback&&opt===ui.picked&&!ui.feedback.correct){cls+=" wrongpick";mark=" ✗";}
+        return '<button class="'+cls+'" dir="'+(isLatin(opt)?"ltr":"rtl")+'" data-opt="'+esc(opt)+'"'
+          +(ui.feedback?" disabled":"")+'>'+esc(opt)+mark+'</button>';
+      }).join("")+'</div>';
+  }else{
+    h+='<form class="type-row" id="type-form">'
+      +'<input id="type-input" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'
+      +' aria-label="כתוב את המילה באנגלית" placeholder="type in English…" value="'+esc(ui.typed)+'"'
+      +(ui.feedback?" disabled":"")+'>'
+      +'<button type="submit" class="btn"'+(ui.feedback?" disabled":"")+'>בדוק</button></form>';
+  }
+  if(ui.feedback){
+    var f=ui.feedback;
+    h+='<div class="feedback'+(f.correct?"":" bad")+'" role="status">'
+      +'<div class="head">'+(f.correct?"✓ נכון!":(ui.picked===""?"נגמר הזמן":"✗ לא נכון"))
+      +(!f.correct?' <span class="ans">· התשובה: <bdi dir="ltr" class="mono">'+esc(f.expected)+'</bdi></span>':"")
+      +'</div>'
+      +'<div class="line"><bdi dir="ltr" class="mono"><strong>'+esc(f.en)+'</strong></bdi> = '+esc(f.he)
+      +(f.family?' <span class="fam">· משפחה: <bdi dir="ltr" class="mono">'+esc(f.family)+'</bdi></span>':"")
+      +'</div>'
+      +'<p dir="ltr" class="ex">'+esc(f.exampleFilled)+'</p>'
+      +'<div class="meta"><span>שליטה '+dots(f.mastery)+'</span><span>'
+      +(f.correct?("החזרה הבאה בעוד "+f.nextDueDays+" ימים"):"המילה נשמרה כטעות ותחזור בסוף הסבב ובמבחנים הבאים")
+      +'</span></div>'
+      +'<button class="btn" id="next-btn">'+(ui.idx+1>=ui.queue.length?"לסיכום וציון":"שאלה הבאה")+'</button>'
+      +'</div>';
+  }else{
+    h+='<button class="quit" id="quit-btn">עצור את הסבב</button>';
+  }
+  return h+"</section>";
+}
+function viewSummary(){
+  var s=ui.summary;
+  var color=s.score>=70?"var(--accent)":s.score>=50?"var(--amber)":"var(--coral)";
+  var h='<section><div class="card center" style="padding:30px 22px">'
+    +'<div style="color:var(--dim);font-weight:800;font-size:14px">הציון שלך</div>'
+    +'<div class="score-big" style="color:'+color+'">'+s.score+'</div>'
+    +'<div class="grade">'+s.grade+' · '+s.correct+'/'+s.total+' נכון</div>'
+    +'<p class="verdict">'+esc(s.verdict)+'</p></div>';
+  if(s.byType.length>0){
+    h+='<div class="card"><h2>פירוט לפי סוג שאלה</h2>'+s.byType.map(function(t){
+        var pct=t.total?t.correct/t.total*100:0;
+        return '<div class="bytype-row"><span class="lbl">'+esc(t.label)+'</span>'
+          +bar(pct,pct>=70?"":"coral")+'<span class="mono">'+t.correct+'/'+t.total+'</span></div>';
+      }).join("")+'</div>';
+  }
+  if(s.mistakes.length>0){
+    h+='<div class="card"><h2 style="color:var(--coral)">סיכום טעויות ('+s.mistakes.length+')</h2>'
+      +s.mistakes.map(function(m){
+          return '<div class="mistake"><div><bdi dir="ltr" class="mono"><strong>'+esc(m.en)+'</strong></bdi> = '+esc(m.he)
+            +' <span class="given">· ענית: '+esc(m.given)+'</span></div>'
+            +'<p dir="ltr" class="ex">'+esc(m.exampleFilled)+'</p></div>';
+        }).join("")+'</div>';
+  }
+  h+='<div class="card"><h2>איפה להשתפר ואיך לתרגל</h2><ul class="tips">'
+    +s.tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul></div>';
+  h+='<div class="actions">'
+    +'<button class="btn coral" data-again="mistakes">סבב רק טעויות</button>'
+    +'<button class="btn" data-again="smart">עוד מבחן חכם</button>'
+    +'<button class="btn ghost" id="home-btn">חזרה למסך הראשי</button></div></section>';
+  return h;
+}
+function viewProgress(d){
+  var stats=[["מילים ברשימה",d.totalWords],["פגשת",d.seen],["ננעלו (שליטה גבוהה)",d.mastered],
+    ["בתהליך למידה",d.learning],["עוד לא פגשת",d.unseen],["חזרות מחכות עכשיו",d.dueNow],
+    ["מילים עם טעויות פתוחות",d.mistakeWords],["סך תשובות",d.totalAttempts],["דיוק כללי",d.accuracy+"%"]];
+  var h='<section><div class="stats">'+stats.map(function(s){
+      return '<div class="stat"><div class="v">'+s[1]+'</div><div class="l">'+s[0]+'</div></div>';
+    }).join("")+'</div>';
+  var maxA=1;
+  d.activity.forEach(function(a){if(a.count>maxA)maxA=a.count;});
+  h+='<div class="card"><h2>פעילות 14 הימים האחרונים</h2>'
+    +'<div class="activity" dir="ltr" aria-label="גרף פעילות יומי">'
+    +d.activity.map(function(a){
+        return '<div class="col" title="'+a.day+': '+a.count+' תשובות"><i class="'+(a.count?"on":"")+'" style="height:'
+          +Math.max(4,a.count/maxA*78)+'px"></i><span>'+a.day.slice(8)+'</span></div>';
+      }).join("")+'</div>'
+    +'<p style="color:var(--dim);font-size:14px;margin:10px 0 0">רצף נוכחי: '+d.streakDays+' ימים. יעד: סבב אחד ביום, כל יום.</p></div>';
+  if(d.byType.length>0){
+    h+='<div class="card"><h2>חוזקות וחולשות לפי סוג שאלה</h2>'+d.byType.map(function(t){
+        var pct=t.total?Math.round(t.correct/t.total*100):0;
+        return '<div class="bytype-row"><span class="lbl">'+esc(t.label)+'</span>'
+          +bar(pct,pct>=70?"":"coral")+'<span class="mono">'+pct+'%</span>'
+          +'<span style="color:var(--dim)">('+t.total+')</span></div>';
+      }).join("")+'</div>';
+  }
+  if(d.weak.length>0){
+    h+='<div class="card"><h2>המילים החלשות שלך</h2>'+d.weak.map(function(w){
+        return '<div class="weak-row"><bdi dir="ltr" class="en mono">'+esc(w.en)+'</bdi>'
+          +'<span class="he">'+esc(w.he)+'</span><span class="x">✗'+w.wrong+'</span>'
+          +'<span class="v">✓'+w.correct+'</span>'+dots(w.mastery)+'</div>';
+      }).join("")+'</div>';
+  }
+  h+='<div class="card"><h2>התכנית לאורך זמן</h2><p class="plan-head">'+esc(d.plan.headline)+'</p>'
+    +'<ul class="tips">'+d.plan.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul></div>';
+  h+='<div class="card"><h2>הזיכרון של המשחק</h2>'
+    +'<p style="color:var(--dim);font-size:14.5px;line-height:1.6;margin:4px 0 0">'
+    +(storageOK
+      ? "הטעויות, הציונים והחזרות נשמרים בדפדפן הזה, במכשיר הזה. כדי לעבור מכשיר, הורד את קובץ ההתקדמות וייבא אותו שם."
+      : "הדפדפן חוסם שמירה, אז ההתקדמות תחיה רק עד סגירת הדף. הורד את קובץ ההתקדמות כדי לשמור אותה.")
+    +'</p><div class="data-btns">'
+    +'<button class="btn ghost" id="export-btn">הורד התקדמות</button>'
+    +'<button class="btn ghost" id="import-btn">ייבא התקדמות</button>'
+    +'<input type="file" id="import-file" accept="application/json,.json" hidden>'
+    +'</div>'
+    +(ui.importMsg?'<p style="font-weight:800;font-size:14px;margin:12px 0 0">'+esc(ui.importMsg)+'</p>':"")
+    +(!ui.confirmReset
+      ? '<button class="reset" id="reset-btn">איפוס כל ההתקדמות</button>'
+      : '<div class="confirm-row"><button class="btn coral" id="reset-yes">כן, לאפס הכל</button>'
+        +'<button class="btn ghost" id="reset-no">ביטול</button></div>')
+    +'</div></section>';
+  return h;
+}
+function viewList(){
+  var now=Date.now();
+  var words=WORDS.map(function(w){
+    var p=state.progress[w.id];
+    return {id:w.id,en:w.en,pos:w.pos,he:w.he,mode:w.mode,family:w.family||"",
+      exampleFilled:w.example.replace("___",w.en),mastery:masteryOf(p),
+      wrong:p?p.wrong:0,correct:p?p.correct:0,due:!!p&&p.dueAt<=now};
+  }).filter(function(w){
+    if(ui.filter==="mistakes"&&!(w.wrong>0&&w.mastery<4))return false;
+    if(ui.filter==="mastered"&&w.mastery<4)return false;
+    if(ui.filter==="new"&&w.mastery!==0)return false;
+    if(ui.filter==="due"&&!w.due)return false;
+    var s=ui.search.trim().toLowerCase();
+    return !s||w.en.toLowerCase().indexOf(s)>=0||w.he.indexOf(s)>=0;
+  });
+  var h='<section><input class="search" id="search" aria-label="חיפוש מילה ברשימה"'
+    +' placeholder="חפש מילה באנגלית או בעברית…" value="'+esc(ui.search)+'">'
+    +'<div class="filters" role="group" aria-label="סינון רשימה">'
+    +[["all","הכל"],["mistakes","טעויות"],["due","לחזרה"],["mastered","ננעלו"],["new","חדשות"]].map(function(f){
+        return '<button class="pill" data-filter="'+f[0]+'" aria-pressed="'+(ui.filter===f[0])+'">'+f[1]+'</button>';
+      }).join("")
+    +'<span class="count">'+words.length+' מילים</span></div>';
+  if(words.length===0)h+='<p class="empty">אין מילים בסינון הזה.</p>';
+  h+=words.map(function(w){
+    return '<div class="word"><div class="top">'
+      +'<bdi dir="ltr" class="en mono">'+esc(w.en)+'</bdi>'
+      +'<span class="meta">'+esc(w.pos)+' · '+w.mode+'</span>'
+      +(w.family?'<span class="meta">משפחה: <bdi dir="ltr" class="mono">'+esc(w.family)+'</bdi></span>':"")
+      +'<span class="end">'+(w.wrong>0?'<span class="x">✗'+w.wrong+'</span>':"")
+      +(w.due?'<span class="due">לחזרה</span>':"")+dots(w.mastery)+'</span></div>'
+      +'<div class="he">'+esc(w.he)+'</div>'
+      +'<p dir="ltr" class="ex">'+esc(w.exampleFilled)+'</p></div>';
+  }).join("");
+  h+='<p class="note">מקור הרשימה: BAND III CORE I LIST B<br>Rec = לזיהוי, Prod = להפקה מהזיכרון</p></section>';
+  return h;
+}
+
+/* ---------- actions ---------- */
+function begin(mode){
+  ui.mode=mode;
+  var len=mode==="exam"?Math.max(ui.length,20):ui.length;
+  var res=startSession(mode,len);
+  ui.sessionId=res.sessionId; ui.queue=res.questions; ui.idx=0; ui.note=res.note;
+  ui.feedback=null; ui.summary=null; ui.picked=""; ui.typed="";
+  ui.score={correct:0,total:0,streak:0}; ui.requeued={};
+  submitted=false; ui.tab="game";
+  render(); startTimer(); focusInput();
+}
+function focusInput(){
+  var el=document.getElementById("type-input");
+  if(el)el.focus();
+}
+function answer(given){
+  var q=currentQ();
+  if(ui.feedback||submitted||!q)return;
+  submitted=true; stopTimer();
+  ui.picked=given;
+  var res=submitAnswer(ui.sessionId,q.wordId,q.qtype,given,Date.now()-startedAt);
+  ui.feedback=res;
+  ui.score.correct+=res.correct?1:0;
+  ui.score.total+=1;
+  ui.score.streak=res.correct?ui.score.streak+1:0;
+  if(!res.correct&&!ui.requeued[q.wordId]){
+    ui.requeued[q.wordId]=1;
+    ui.queue.push(q);
+  }
+  render();
+  var nb=document.getElementById("next-btn");
+  if(nb)nb.focus();
+}
+function next(){
+  ui.feedback=null; ui.picked=""; ui.typed=""; submitted=false;
+  if(ui.idx+1>=ui.queue.length){
+    ui.summary=finishSession(ui.sessionId);
+    ui.sessionId=null; ui.queue=[];
+    render();
+  }else{
+    ui.idx++;
+    render(); startTimer(); focusInput();
+  }
+  window.scrollTo(0,0);
+}
+function bind(d,playing){
+  Array.prototype.forEach.call(app.querySelectorAll("[data-tab]"),function(b){
+    b.addEventListener("click",function(){
+      if(ui.tab===b.getAttribute("data-tab"))return;
+      ui.tab=b.getAttribute("data-tab");
+      stopTimer(); render();
+      if(ui.tab==="game"&&ui.sessionId!==null&&currentQ()&&!ui.summary&&!ui.feedback){startTimer();focusInput();}
+      window.scrollTo(0,0);
+    });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-len]"),function(b){
+    b.addEventListener("click",function(){ui.length=Number(b.getAttribute("data-len"));render();});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-mode]"),function(b){
+    b.addEventListener("click",function(){begin(b.getAttribute("data-mode"));});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-again]"),function(b){
+    b.addEventListener("click",function(){begin(b.getAttribute("data-again"));});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-opt]"),function(b){
+    b.addEventListener("click",function(){answer(b.getAttribute("data-opt"));});
+  });
+  var form=document.getElementById("type-form");
+  if(form)form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var input=document.getElementById("type-input");
+    var v=input?input.value.trim():"";
+    if(v)answer(v);
+  });
+  var nb=document.getElementById("next-btn");
+  if(nb)nb.addEventListener("click",next);
+  var qb=document.getElementById("quit-btn");
+  if(qb)qb.addEventListener("click",function(){
+    stopTimer(); ui.sessionId=null; ui.queue=[]; ui.feedback=null; render();
+  });
+  var hb=document.getElementById("home-btn");
+  if(hb)hb.addEventListener("click",function(){ui.summary=null;render();window.scrollTo(0,0);});
+  var search=document.getElementById("search");
+  if(search)search.addEventListener("input",function(){
+    ui.search=search.value;
+    var pos=search.selectionStart;
+    render();
+    var s2=document.getElementById("search");
+    if(s2){s2.focus();try{s2.setSelectionRange(pos,pos);}catch(e){}}
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-filter]"),function(b){
+    b.addEventListener("click",function(){ui.filter=b.getAttribute("data-filter");render();});
+  });
+  var ex=document.getElementById("export-btn");
+  if(ex)ex.addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(state)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="band-iii-progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
+  var imp=document.getElementById("import-btn"), file=document.getElementById("import-file");
+  if(imp&&file){
+    imp.addEventListener("click",function(){file.click();});
+    file.addEventListener("change",function(){
+      var f=file.files&&file.files[0];
+      if(!f)return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{
+          var parsed=JSON.parse(String(reader.result));
+          if(!parsed||typeof parsed.progress!=="object"||!Array.isArray(parsed.attempts))throw new Error("bad");
+          state={progress:parsed.progress,attempts:parsed.attempts,
+            sessions:Array.isArray(parsed.sessions)?parsed.sessions:[],
+            nextSession:parsed.nextSession||(parsed.sessions?parsed.sessions.length+1:1)};
+          save();
+          ui.importMsg="ההתקדמות יובאה. הטעויות והחזרות כאן.";
+        }catch(e){
+          ui.importMsg="הקובץ לא נראה כמו קובץ התקדמות של המשחק. שום דבר לא שונה.";
+        }
+        render();
+      };
+      reader.readAsText(f);
+    });
+  }
+  var rb=document.getElementById("reset-btn");
+  if(rb)rb.addEventListener("click",function(){ui.confirmReset=true;render();});
+  var ry=document.getElementById("reset-yes");
+  if(ry)ry.addEventListener("click",function(){
+    state=freshState(); save(); ui.confirmReset=false; ui.importMsg=""; render();
+  });
+  var rn=document.getElementById("reset-no");
+  if(rn)rn.addEventListener("click",function(){ui.confirmReset=false;render();});
+}
+document.addEventListener("keydown",function(e){
+  if(ui.feedback&&(e.key==="Enter"||e.key===" ")){
+    var tag=(document.activeElement&&document.activeElement.tagName)||"";
+    if(tag!=="BUTTON"&&tag!=="INPUT"){e.preventDefault();next();}
+  }
+});
+render();
+</script>
+</body>
+</html>
