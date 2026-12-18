@@ -1,253 +1,299 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>מעקב כוח וגוף</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>מעקב אימון</title>
 <style>
-:root{--cobalt:#0047ab;--cobalt2:#1d6fe0;--sky:#e8f1fc;--sky2:#f4f8fe;--ink:#12325e;--muted:#5b7290;--line:#d3e2f2;--ok:#0a7d4f;--warn:#b45309;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#ffffff;color:var(--ink)}
-header{background:linear-gradient(135deg,#ffffff,#e8f1fc);border-bottom:3px solid var(--cobalt);padding:22px 16px 14px}
-.wrap{max-width:1020px;margin:auto}h1{margin:0;font-size:32px;color:var(--cobalt)}h2{color:var(--cobalt);margin:0 0 10px}
-.sub{color:var(--muted);margin-top:6px}main{max-width:1020px;margin:auto;padding:14px 16px 96px}
-.card{background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,71,171,.07)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.big{font-size:40px;font-weight:800;color:var(--cobalt)}.label{color:var(--muted);font-size:14px}.small{font-size:13px;color:var(--muted)}
-button{background:var(--cobalt);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:700;cursor:pointer;font-size:16px}
-button:hover{background:var(--cobalt2)}button.secondary{background:var(--sky);color:var(--cobalt);border:1px solid var(--line)}
-button.ghost{background:#fff;color:var(--cobalt);border:1px solid var(--cobalt)}
-input,textarea,select{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 12px;font-size:16px}
-label{font-weight:600;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:8px;z-index:5}
-nav button{background:none;color:var(--muted);font-size:14px;padding:8px}nav button.on{color:var(--cobalt);text-decoration:underline}
-section{display:none}section.on{display:block}
-.bar{height:12px;background:var(--sky);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cobalt)}
-.steps{display:flex;gap:6px;margin:12px 0}.steps i{flex:1;height:8px;border-radius:99px;background:var(--sky)}.steps i.done{background:var(--cobalt)}
-.chip{display:inline-block;background:var(--sky);color:var(--cobalt);border-radius:99px;padding:5px 12px;margin:3px;font-size:13px;font-weight:600}
-.good{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right}
-canvas{width:100%;height:230px;background:var(--sky2);border:1px solid var(--line);border-radius:14px}
-.check{display:flex;gap:10px;align-items:flex-start;background:var(--sky2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-.check input{width:auto;margin-top:4px}.src{font-size:12px;color:var(--muted)}.src a{color:var(--cobalt)}
-.verdict{font-size:21px;font-weight:700;line-height:1.5}.hidden{display:none!important}
+:root{--blue:#0047ab;--blue2:#1d6fe0;--sky:#eaf2fd;--sky2:#f6faff;--ink:#102a4c;--muted:#617b9c;--line:#d8e6f5;--ok:#087f5b;--warn:#b45309}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.pill{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:18px 24px;font-size:19px;font-weight:800;box-shadow:0 10px 28px rgba(0,71,171,.25)}
+.pill:active{transform:scale(.985)}.pill.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.screen{display:none;min-height:100dvh}.screen.on{display:flex;flex-direction:column}
+.hook{position:relative;justify-content:flex-end;color:#fff;overflow:hidden;background:#0b2a52}
+.hook img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hook:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,80,.05) 35%,rgba(0,35,90,.88) 78%)}
+.hook .in{position:relative;z-index:2;padding:28px 22px calc(26px + env(safe-area-inset-bottom))}
+.kicker{font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+.hook h1{font-size:clamp(44px,13vw,76px);line-height:.98;margin:10px 0 12px;font-weight:950}
+.hook p{font-size:19px;line-height:1.45;margin:0 0 22px;max-width:560px}
+.hook .pill{background:#fff;color:var(--blue);box-shadow:none}
+.top{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:16px 20px 10px;z-index:5}
+.progress{height:7px;background:var(--sky);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s}
+.stepmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:700;margin-top:9px}
+.back{background:none;border:0;color:var(--blue);font-weight:800;padding:0}
+.q{flex:1;width:min(680px,100%);margin:auto;padding:26px 20px 30px}
+.q h2{font-size:clamp(34px,9vw,54px);line-height:1.08;margin:8px 0 12px;font-weight:950}
+.q .lead{color:var(--muted);font-size:18px;line-height:1.5;margin:0 0 26px}
+.cards{display:grid;gap:14px}.cards.two{grid-template-columns:1fr 1fr}
+.tap{display:flex;align-items:center;gap:16px;text-align:right;width:100%;background:#fff;border:2px solid var(--line);border-radius:24px;padding:20px;font-size:20px;font-weight:850;color:var(--ink);transition:.15s}
+.tap small{display:block;color:var(--muted);font-size:15px;font-weight:600;margin-top:4px;line-height:1.4}
+.tap .ic{flex:0 0 54px;height:54px;border-radius:18px;background:var(--sky);display:grid;place-items:center;font-size:27px}
+.tap.sel{border-color:var(--blue);background:var(--sky2);box-shadow:0 8px 24px rgba(0,71,171,.13)}
+.tap.sel:after{content:"✓";margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:950}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:20px;padding:17px;font-size:19px;margin:6px 0 16px;color:var(--ink);background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--sky);border-color:var(--blue)}
+label{font-weight:800}.err{color:#c0392b;font-weight:700;min-height:24px}
+.foot{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%);padding:24px 20px calc(18px + env(safe-area-inset-bottom));width:min(680px,100%);margin:auto}
+.build{align-items:center;justify-content:center;text-align:center;padding:30px 22px}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--blue) 0deg,var(--sky) 0deg);display:grid;place-items:center;margin-bottom:28px}
+.ring b{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;color:var(--blue)}
+.build h2{font-size:40px;margin:0 0 12px}.build p{color:var(--muted);font-size:18px;line-height:1.6}
+main{width:min(760px,100%);margin:auto;padding:22px 18px 110px}
+.hero{border-radius:30px;overflow:hidden;position:relative;color:#fff;min-height:250px;display:flex;align-items:flex-end;margin-bottom:18px;background:#0b2a52}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,35,90,.9))}
+.hero .in{position:relative;z-index:2;padding:24px}.hero h1{font-size:42px;margin:4px 0}.hero p{font-size:18px;margin:0;line-height:1.5}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 6px 24px rgba(0,71,171,.06)}
+.card h2{font-size:27px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:var(--sky2);border:1.5px solid var(--line);border-radius:24px;padding:18px}
+.metric .v{font-size:40px;font-weight:950;color:var(--blue);line-height:1}.metric .l{color:var(--muted);font-weight:750;margin-top:7px}
+.bar{height:11px;background:var(--sky);border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--blue)}
+.row{display:flex;gap:10px}.row>*{flex:1}.small{color:var(--muted);font-size:14px;line-height:1.55}
+.planline{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:18px}
+.planline b{color:var(--blue);white-space:nowrap}.chip{display:inline-block;background:var(--sky);color:var(--blue);border-radius:99px;padding:7px 13px;margin:4px;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1.5px solid var(--line);display:none;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:9}
+nav.on{display:flex}nav button{background:none;border:0;color:var(--muted);font-weight:850;font-size:14px;padding:8px 5px;border-radius:99px}
+nav button.on{color:#fff;background:var(--blue)}
+.tab{display:none}.tab.on{display:block}.hidden{display:none!important}
+canvas{width:100%;height:220px;background:var(--sky2);border-radius:20px}
+table{width:100%;border-collapse:collapse}td,th{padding:11px 4px;border-bottom:1px solid var(--line);text-align:right}
+@media(max-width:520px){.cards.two{grid-template-columns:1fr 1fr}.tap{padding:17px}.tap .ic{flex-basis:46px;height:46px}.grid{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<header><div class="wrap"><h1>מעקב כוח וגוף</h1>
-<div class="sub">אפליקציה מקצוענית לספורטאי: הרשמה, שאלון, חיבור Arbox באישורך, ניתוח מדויק ותוכנית קדימה במספרים.</div></div></header>
-<main>
-<div id="onboard"><div class="steps" id="stepDots"></div>
-<section id="step1" class="on"><div class="card">
-<h2>שלב 1 מתוך 6: הרשמה עם Gmail</h2>
-<p>כדי לבנות לך תוכנית אישית ולשמור את הנתונים שלך, מתחילים בהרשמה עם Gmail. הזן את כתובת ה-Gmail שלך. <b>לא מזינים כאן סיסמת Gmail אף פעם</b>, והנתונים נשמרים בדפדפן שלך.</p>
-<label>שם מלא</label><input id="fName" placeholder="למשל: אמיר">
-<label>כתובת Gmail</label><input id="fEmail" type="email" placeholder="name@gmail.com" dir="ltr">
-<button onclick="goStep(2)">הרשמה עם Gmail והמשך לשאלון</button>
-<p class="small" id="err1"></p></div></section>
-<section id="step2"><div class="card">
-<h2>שלב 2 מתוך 6: מי אתה ומה המטרות שלך</h2>
-<label>מטרה עיקרית</label><select id="fGoal">
-<option value="recomp">גם וגם: להוריד משקל ולהגדיל מסת שריר (רקומפוזיציה)</option>
-<option value="lose">להוריד משקל ושומן</option><option value="gain">להגדיל מסת שריר וכוח</option>
-<option value="perf">ביצועים וכוח מרבי</option></select>
-<label>ניסיון באימוני כוח</label><select id="fExp">
-<option value="beginner">מתחיל, עד שנה</option><option value="mid" selected>בינוני, 1 עד 3 שנים</option>
-<option value="adv">מתקדם, מעל 3 שנים</option></select>
-<label>פציעות או מגבלות (אם אין, השאר ריק)</label><input id="fInjury" placeholder="למשל: ברך, גב תחתון">
-<div class="row"><button class="secondary" onclick="goStep(1)">חזרה</button><button onclick="goStep(3)">המשך לגוף</button></div>
-</div></section>
-<section id="step3"><div class="card">
-<h2>שלב 3 מתוך 6: הגוף שלך היום</h2>
-<div class="row"><div><label>גיל</label><input id="fAge" type="number" min="14" max="90"></div>
-<div><label>גובה (ס״מ)</label><input id="fHeight" type="number" min="130" max="220"></div></div>
-<div class="row"><div><label>משקל נוכחי (ק״ג)</label><input id="fWeight" type="number" step="0.1" value="120"></div>
-<div><label>משקל יעד (ק״ג)</label><input id="fTarget" type="number" step="0.1" placeholder="למשל: 105"></div></div>
-<div class="row"><div><label>מסת שריר נוכחית (ק״ג, אם ידוע)</label><input id="fMuscle" type="number" step="0.1"></div>
-<div><label>אחוז שומן (אם ידוע)</label><input id="fFat" type="number" step="0.1"></div></div>
-<div class="row"><button class="secondary" onclick="goStep(2)">חזרה</button><button onclick="goStep(4)">המשך לשבוע האימון</button></div>
-</div></section>
-<section id="step4"><div class="card">
-<h2>שלב 4 מתוך 6: שבוע האימון שלך</h2>
-<label>כמה אימונים בשבוע אתה יכול באמת?</label><select id="fDays">
-<option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
-<label>איפה מתאמן</label><select id="fPlace"><option>מכון עם Arbox</option><option>מכון אחר</option><option>בית</option><option>משולב</option></select>
-<label>סוגי אימון מועדפים</label><input id="fKinds" placeholder="למשל: כוח, פונקציונלי, אירובי">
-<div class="row"><button class="secondary" onclick="goStep(3)">חזרה</button><button onclick="goStep(5)">המשך לחיבור Arbox</button></div>
-</div></section>
-<section id="step5"><div class="card">
-<h2>שלב 5 מתוך 6: חיבור Arbox באישורך</h2>
-<p>כל החוכמה היא להתחבר ל-Arbox שלך: לקחת את כל המידע עד היום, לנתח אותו, ולבנות מה קדימה כדאי לך לעשות. האימונים עצמם של המכון ואי אפשר לשנות אותם, אבל כן כמה פעמים בשבוע, איזה סוגים לבחור ומה חסר לך לפי המטרות.</p>
-<p class="small">בכנות: ל-Arbox אין חיבור חי רשמי לחשבון מתאמן מתוך אפליקציה חיצונית, והאתר שלהם מפנה מתאמנים לאפליקציית המתאמנים. לכן האישור נשמר כאן, ואת הנתונים מביאים בהדבקה או צילומי מסך מהאפליקציה. לא מבקשים ולא שומרים סיסמת Arbox.</p>
-<div class="check"><input type="checkbox" id="cHist" checked><div><b>היסטוריית אימונים</b><div class="small">מה עשית עד היום, תדירות ומגמה</div></div></div>
-<div class="check"><input type="checkbox" id="cBook" checked><div><b>הזמנות ונוכחות</b><div class="small">מה הזמנת, למה הגעת, מה פספסת</div></div></div>
-<div class="check"><input type="checkbox" id="cPlan" checked><div><b>תוכניות שיעור</b><div class="small">התרגילים בכל אימון כתבנית מוכנה</div></div></div>
-<div class="check"><input type="checkbox" id="cBody" checked><div><b>מדידות גוף</b><div class="small">משקל, מסת שריר והרכב גוף</div></div></div>
-<label>הדבק כאן היסטוריית Arbox (שורה לכל אימון: תאריך, שם אימון) או השאר ריק וייבא אחר כך</label>
-<textarea id="fArbox" rows="4" placeholder="2026-12-15 אימון כוח"></textarea>
-<div class="row"><button class="secondary" onclick="goStep(4)">חזרה</button><button onclick="goStep(6)">אני מאשר, המשך להתאוששות</button></div>
-</div></section>
-<section id="step6"><div class="card">
-<h2>שלב 6 מתוך 6: התאוששות ותזונה</h2>
-<div class="row"><div><label>שעות שינה בלילה בממוצע</label><input id="fSleep" type="number" step="0.5" value="7"></div>
-<div><label>משמרות או לילות קשים בשבוע</label><input id="fShifts" type="number" value="0"></div></div>
-<label>חלבון ביום כיום בערך (גרם)</label><input id="fProteinNow" type="number" placeholder="למשל: 140">
-<div class="row"><button class="secondary" onclick="goStep(5)">חזרה</button><button onclick="finishOnboard()">בנה לי אינדיקציות ותוכנית מדויקת</button></div>
-</div></section></div>
 
-<div id="app" class="hidden">
-<section id="home" class="on">
-<div class="card"><h2 id="hello">האינדיקציות שלך</h2><p class="verdict" id="verdict"></p><p id="nextStep"></p></div>
+<section id="hook" class="screen hook on">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80" alt="">
+<div class="in"><div class="kicker">מעקב אימון</div>
+<h1>הגוף שלך.<br>התוכנית שלך.</h1>
+<p>ענה על כמה שאלות קצרות. ננתח את האימונים שלך ונבנה לך תוכנית מדויקת: כמה להתאמן, מה לאכול, ואיך להתקדם.</p>
+<button class="pill" onclick="show('gmail')">בוא נתחיל</button></div></section>
+
+<section id="gmail" class="screen"><div class="top"><div class="progress"><i style="width:6%"></i></div>
+<div class="stepmeta"><button class="back" onclick="show('hook')">חזרה</button><span>הרשמה</span></div></div>
+<div class="q"><h2>איך קוראים לך?</h2><p class="lead">נרשמים עם Gmail, בלי סיסמה. הנתונים נשמרים אצלך בדפדפן.</p>
+<label>שם</label><input id="fName" autocomplete="name" placeholder="השם שלך">
+<label>Gmail</label><input id="fEmail" type="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr">
+<p class="err" id="errGmail"></p></div>
+<div class="foot"><button class="pill" onclick="saveGmail()">המשך עם Gmail</button></div></section>
+
+<section id="quiz" class="screen"><div class="top"><div class="progress"><i id="prog"></i></div>
+<div class="stepmeta"><button class="back" onclick="prevQ()">חזרה</button><span id="qMeta"></span></div></div>
+<div class="q" id="qBody"></div><div class="foot" id="qFoot"></div></section>
+
+<section id="building" class="screen build">
+<div class="ring" id="ring"><b id="ringPct">0%</b></div>
+<h2>בונה את התוכנית שלך</h2><p id="buildTxt">מנתח את המטרה שלך…</p></section>
+
+<section id="planReady" class="screen"><div class="q">
+<div class="kicker" style="color:var(--blue)">התוכנית שלך מוכנה</div>
+<h2 id="planTitle">הנה המספרים שלך</h2><p class="lead" id="planLead"></p>
+<div class="card" id="planNumbers"></div>
+<p class="small">האימון עצמו נשאר של המכון. התוכנית קובעת כמה פעמים בשבוע, איזה אימונים לבחור, כמה חלבון לאכול וכמה לישון.</p></div>
+<div class="foot"><button class="pill" onclick="enterApp()">יאללה, מתחילים</button></div></section>
+
+<main id="app" class="hidden">
+<div class="tab on" id="tab-home">
+<div class="hero"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80" alt="">
+<div class="in"><div class="kicker">מעקב אימון</div><h1 id="hello">היום שלך</h1><p id="verdict"></p></div></div>
 <div class="grid">
-<div class="card"><div class="label">משקל מול יעד</div><div class="big" id="wNow">—</div><div class="small" id="wDelta"></div><div class="bar"><i id="wBar" style="width:0%"></i></div></div>
-<div class="card"><div class="label">מסת שריר</div><div class="big" id="mNow">—</div><div class="small" id="mDelta"></div></div>
-<div class="card"><div class="label">אימונים השבוע</div><div class="big" id="wkCount">0</div><div class="small" id="wkGoal"></div><div class="bar"><i id="wkBar" style="width:0%"></i></div></div>
-<div class="card"><div class="label">חלבון היום</div><div class="big" id="pNow">0</div><div class="small" id="pGoal"></div><div class="bar"><i id="pBar" style="width:0%"></i></div></div>
-<div class="card"><div class="label">שינה הלילה</div><div class="big" id="sNow">—</div><div class="small" id="sNote"></div></div>
-<div class="card"><div class="label">ציון מומנטום</div><div class="big" id="score">—</div><div class="small" id="scoreNote"></div></div>
+<div class="metric"><div class="v" id="mWeight">—</div><div class="l">משקל, ק״ג</div><div class="small" id="mWeightSub"></div></div>
+<div class="metric"><div class="v" id="mMuscle">—</div><div class="l">מסת שריר, ק״ג</div><div class="small" id="mMuscleSub"></div></div>
+<div class="metric"><div class="v" id="mWeek">0</div><div class="l">אימונים השבוע</div><div class="bar"><i id="mWeekBar"></i></div></div>
+<div class="metric"><div class="v" id="mProtein">0</div><div class="l">חלבון היום, גרם</div><div class="bar"><i id="mProteinBar"></i></div></div>
 </div>
 <div class="card"><h2>מה לעשות השבוע</h2><div id="weekPlan"></div></div>
-<div class="card"><h2>התקדמות: משקל מול מסת שריר</h2><canvas id="chart" width="920" height="300"></canvas>
-<p class="small">הוסף מדידות בלשונית גוף. צילום דף מדידה נשמר לצד הרשומה לאימות.</p></div>
-<div class="card"><h2>איפה אתה טוב, איפה אתה נופל</h2><div id="goodBad"></div></div>
-</section>
-<section id="plan"><div class="card"><h2>התוכנית המדויקת שלך, במספרים ומקורות</h2><div id="planBody"></div></div></section>
-<section id="train"><div class="card"><h2>אימון: הקלטה אחרי אימון ויומן</h2>
-<p class="small">ספר מה עשית, למשל: לחיצת חזה 60 קילו 10 חזרות. האפליקציה מזהה נפח ושיאים.</p>
-<textarea id="voiceText" rows="3" placeholder="מה עשית באימון?"></textarea>
-<div class="row"><button class="secondary" onclick="dictate()">הקלטה קולית</button><button onclick="logWorkout()">שמור ונתח אימון</button></div>
-<div id="workoutOut"></div></div>
-<div class="card"><h2>ניתוח שבועי, חודשי ושנתי</h2><div id="analysis"></div></div></section>
-<section id="body"><div class="card"><h2>מדידת גוף וצילום דף מדידה</h2>
-<div class="row"><div><label>משקל (ק״ג)</label><input id="bWeight" type="number" step="0.1"></div>
-<div><label>מסת שריר (ק״ג)</label><input id="bMuscle" type="number" step="0.1"></div></div>
+<div class="card"><h2>ההתקדמות שלך</h2><canvas id="chart" width="900" height="300"></canvas>
+<p class="small">משקל מול מסת שריר. מדידה אחת בשבוע, באותו בוקר.</p></div>
+</div>
+
+<div class="tab" id="tab-train"><div class="card"><h2>מעקב אימון</h2>
+<p class="small">ספר מה עשית אחרי האימון. למשל: לחיצת חזה 60 קילו, 10 חזרות, 3 סטים.</p>
+<textarea id="voiceText" rows="4" placeholder="מה עשית היום?"></textarea>
+<div class="row"><button class="pill ghost" onclick="dictate()">הקלטה</button>
+<button class="pill" onclick="logWorkout()">שמור אימון</button></div><div id="workoutOut"></div></div>
+<div class="card"><h2>ניתוח אימון</h2><div id="analysis"></div></div></div>
+
+<div class="tab" id="tab-body"><div class="card"><h2>מעקב גוף</h2>
+<div class="row"><div><label>משקל, ק״ג</label><input id="bWeight" type="number" step="0.1"></div>
+<div><label>מסת שריר, ק״ג</label><input id="bMuscle" type="number" step="0.1"></div></div>
 <div class="row"><div><label>אחוז שומן</label><input id="bFat" type="number" step="0.1"></div>
 <div><label>תאריך</label><input id="bDate" type="date"></div></div>
 <label>צילום דף המדידה</label><input id="bPhoto" type="file" accept="image/*" capture="environment">
-<button onclick="saveBody()">שמור מדידה</button><div id="bodyList"></div></div>
-<div class="card"><h2>חלבון ושינה היום</h2>
-<div class="row"><div><label>הוסף חלבון (גרם)</label><input id="addP" type="number"></div>
-<div><label>שעות שינה הלילה</label><input id="addS" type="number" step="0.5"></div></div>
-<button onclick="saveDay()">עדכן יום</button></div></section>
-<section id="more"><div class="card"><h2>Arbox, נתונים וגיבוי</h2>
-<p id="arboxStatus" class="small"></p>
-<label>ייבוא היסטוריית Arbox בהדבקה (שורה לכל אימון)</label>
-<textarea id="arboxImport" rows="4"></textarea>
-<button onclick="importArbox()">ייבא ונתח</button>
-<div class="row" style="margin-top:12px"><button class="secondary" onclick="exportData()">ייצוא גיבוי JSON</button>
-<button class="ghost" onclick="resetAll()">התחל שאלון מחדש</button></div>
-<p class="small">הנתונים נשמרים בדפדפן שלך בלבד. מחיקת נתוני דפדפן מוחקת אותם, שמור גיבוי.</p></div></section>
-</div></main>
-<nav id="tabs" class="hidden">
-<button class="on" onclick="tab('home',this)">אינדיקציות</button>
-<button onclick="tab('plan',this)">תוכנית</button>
-<button onclick="tab('train',this)">אימון</button>
-<button onclick="tab('body',this)">גוף</button>
-<button onclick="tab('more',this)">Arbox ונתונים</button></nav>
+<button class="pill" onclick="saveBody()">שמור מדידה</button><div id="bodyList"></div></div>
+<div class="card"><h2>חלבון היום</h2><label>הוסף חלבון, גרם</label><input id="addP" type="number">
+<button class="pill" onclick="saveProtein()">הוסף</button></div></div>
+
+<div class="tab" id="tab-sleep"><div class="card"><h2>מעקב שינה</h2>
+<label>כמה שעות ישנת הלילה?</label><input id="addS" type="number" step="0.5">
+<button class="pill" onclick="saveSleep()">שמור שינה</button><div id="sleepOut"></div></div></div>
+
+<div class="tab" id="tab-more"><div class="card"><h2>Arbox</h2><p class="small" id="arboxStatus"></p>
+<label>הדבק את היסטוריית האימונים מ-Arbox, שורה לכל אימון</label>
+<textarea id="arboxImport" rows="5" placeholder="2026-12-15 אימון כוח"></textarea>
+<button class="pill" onclick="importArbox()">ייבא ונתח</button></div>
+<div class="card"><h2>הנתונים שלך</h2>
+<div class="row"><button class="pill ghost" onclick="exportData()">גיבוי</button>
+<button class="pill ghost" onclick="resetAll()">שאלון מחדש</button></div>
+<p class="small">הנתונים נשמרים בדפדפן שלך בלבד.</p></div></div>
+</main>
+
+<nav id="tabs">
+<button class="on" onclick="tab('home',this)">היום</button>
+<button onclick="tab('train',this)">מעקב אימון</button>
+<button onclick="tab('body',this)">מעקב גוף</button>
+<button onclick="tab('sleep',this)">מעקב שינה</button>
+<button onclick="tab('more',this)">Arbox</button></nav>
+
 <script>
-const KEY='strength-body-tracker:v2';
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||{profile:null,body:[],workouts:[],days:{},arbox:[]};
-const $=id=>document.getElementById(id);
+const KEY='strength-body-tracker:v3',OLD='strength-body-tracker:v2';
+let S=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD)||'null')||{profile:null,body:[],workouts:[],days:{},arbox:[]};
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const today=()=>new Date().toISOString().slice(0,10);
-function dots(n){$('stepDots').innerHTML=[1,2,3,4,5,6].map(i=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}
-function goStep(n){if(n===2){const e=$('fEmail').value.trim();
- if(!$('fName').value.trim()||!/^[^@\s]+@gmail\.com$/i.test(e)){$('err1').innerHTML='<span class="bad">צריך שם וכתובת Gmail תקינה כדי להמשיך.</span>';return}}
- for(let i=1;i<=6;i++)$('step'+i).classList.toggle('on',i===n);dots(n);window.scrollTo(0,0)}
-function proteinTarget(p){const base=p.target||p.weight;return Math.round(base*2.2/5)*5}
-function finishOnboard(){
- const p={name:$('fName').value.trim(),email:$('fEmail').value.trim(),goal:$('fGoal').value,exp:$('fExp').value,
- injury:$('fInjury').value,age:+$('fAge').value||null,height:+$('fHeight').value||null,
- weight:+$('fWeight').value||120,target:+$('fTarget').value||null,muscle:+$('fMuscle').value||null,
- fat:+$('fFat').value||null,days:+$('fDays').value,place:$('fPlace').value,kinds:$('fKinds').value,
- sleep:+$('fSleep').value||7,shifts:+$('fShifts').value||0,proteinNow:+$('fProteinNow').value||null,
- consent:{hist:$('cHist').checked,book:$('cBook').checked,plan:$('cPlan').checked,body:$('cBody').checked},at:today()};
- S.profile=p;if(!S.body.length)S.body.push({date:today(),weight:p.weight,muscle:p.muscle,fat:p.fat});
- const txt=$('fArbox').value.trim();if(txt)parseArbox(txt);save();showApp()}
-function parseArbox(txt){let n=0;txt.split('\n').forEach(l=>{l=l.trim();if(!l)return;
- const m=l.match(/(\d{4}-\d{2}-\d{2})/);S.arbox.push({date:m?m[1]:today(),title:l.replace(/\d{4}-\d{2}-\d{2}/,'').trim()||'אימון Arbox'});n++});return n}
-function importArbox(){const n=parseArbox($('arboxImport').value);save();render();alert('יובאו '+n+' רשומות מ-Arbox ונותחו.')}
-function showApp(){$('onboard').classList.add('hidden');$('app').classList.remove('hidden');$('tabs').classList.remove('hidden');render()}
-function tab(id,btn){['home','plan','train','body','more'].forEach(t=>$(t).classList.toggle('on',t===id));
+let A={muscles:[],days:[],consent:['hist','book','plan','body']},qi=0;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function saveGmail(){const n=$('fName').value.trim(),e=$('fEmail').value.trim();
+ if(!n||!/^[^@\s]+@gmail\.com$/i.test(e)){$('errGmail').textContent='צריך שם וכתובת Gmail תקינה.';return}
+ A.name=n;A.email=e;qi=0;show('quiz');renderQ()}
+const Q=[
+{k:'goal',t:'מה המטרה שלך?',lead:'בחר אחת. אפשר לשנות אחר כך.',type:'one',opts:[
+['recomp','💪','להוריד משקל ולהגדיל שריר','גם וגם, רקומפוזיציה'],
+['lose','🔥','להוריד משקל','פחות שומן, לשמור על השריר'],
+['gain','🏋️','להגדיל שריר','יותר מסה וכוח'],
+['perf','⚡','להיות חזק יותר','ביצועים וכוח מרבי']]},
+{k:'muscles',t:'איפה אתה רוצה להתחזק?',lead:'בחר כמה שאתה רוצה.',type:'multi',opts:[
+['chest','🫁','חזה'],['back','🦅','גב'],['legs','🦵','רגליים'],['arms','💪','ידיים'],
+['shoulders','🏔️','כתפיים'],['core','🧱','בטן וליבה'],['all','✨','כל הגוף']]},
+{k:'exp',t:'כמה ניסיון יש לך?',type:'one',opts:[
+['beginner','🌱','מתחיל','עד שנה של אימונים'],
+['mid','🔥','מתאמן','שנה עד שלוש שנים'],
+['adv','🏆','מתקדם','מעל שלוש שנים']]},
+{k:'sessions',t:'כמה אימונים בשבוע?',lead:'בכנות. מה שבאמת יקרה.',type:'one',opts:[
+[2,'2️⃣','פעמיים'],[3,'3️⃣','שלוש פעמים'],[4,'4️⃣','ארבע פעמים'],[5,'5️⃣','חמש פעמים'],[6,'6️⃣','שש פעמים']]},
+{k:'days',t:'באילו ימים?',lead:'בחר את הימים שנוחים לך.',type:'multi',two:1,opts:[
+['sun','א׳','ראשון'],['mon','ב׳','שני'],['tue','ג׳','שלישי'],['wed','ד׳','רביעי'],
+['thu','ה׳','חמישי'],['sat','ש׳','שבת']]},
+{k:'time',t:'מתי אתה מתאמן?',type:'one',opts:[
+['morning','🌅','בוקר'],['noon','☀️','צהריים'],['evening','🌇','ערב'],['night','🌙','לילה']]},
+{k:'body',t:'הגוף שלך היום',lead:'כמה מספרים, ויש לך תוכנית.',type:'body'},
+{k:'sleep',t:'כמה אתה ישן בלילה?',type:'one',opts:[
+[5,'😵','עד 5 שעות'],[6,'🥱','6 שעות'],[7,'😴','7 שעות'],[8,'✨','8 שעות ומעלה']]},
+{k:'protein',t:'כמה חלבון אתה אוכל ביום?',lead:'בערך. בלי לשקול כלום.',type:'one',opts:[
+[80,'🥚','מעט','עד 80 גרם'],[130,'🍗','בינוני','80 עד 150 גרם'],
+[180,'🥩','הרבה','150 עד 200 גרם'],[220,'💪','המון','מעל 200 גרם']]},
+{k:'arbox',t:'לחבר את Arbox שלך?',lead:'ניקח את האימונים שעשית עד היום, ננתח אותם, ונבנה לך מה לעשות קדימה. בלי סיסמה.',type:'arbox'}];
+function renderQ(){const q=Q[qi];$('prog').style.width=((qi+1)/(Q.length+1)*100)+'%';
+ $('qMeta').textContent=(qi+1)+' מתוך '+Q.length;
+ let h='<h2>'+q.t+'</h2>'+(q.lead?'<p class="lead">'+q.lead+'</p>':'');
+ if(q.type==='one'||q.type==='multi'){h+='<div class="cards'+(q.two?' two':'')+'">'+q.opts.map(o=>{
+  const sel=q.type==='multi'?(A[q.k]||[]).includes(o[0]):A[q.k]===o[0];
+  return '<button class="tap'+(sel?' sel':'')+'" onclick="pick(\''+q.k+'\',\''+o[0]+'\','+(q.type==='multi')+')"><span class="ic">'+o[1]+'</span><span>'+o[2]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>'}).join('')+'</div>'}
+ if(q.type==='body'){h+='<div class="row"><div><label>גיל</label><input id="qAge" type="number"></div><div><label>גובה, ס״מ</label><input id="qHeight" type="number"></div></div>'+
+ '<div class="row"><div><label>משקל, ק״ג</label><input id="qWeight" type="number" step="0.1" value="120"></div><div><label>משקל יעד, ק״ג</label><input id="qTarget" type="number" step="0.1"></div></div>'+
+ '<div class="row"><div><label>מסת שריר, ק״ג</label><input id="qMuscle" type="number" step="0.1"></div><div><label>אחוז שומן</label><input id="qFat" type="number" step="0.1"></div></div><p class="err" id="errBody"></p>'}
+ if(q.type==='arbox'){const items=[['hist','🏋️','האימונים שעשיתי'],['book','📅','הזמנות ונוכחות'],['plan','📋','תוכניות האימון'],['body','⚖️','מדידות גוף']];
+  h+='<div class="cards">'+items.map(o=>'<button class="tap'+(A.consent.includes(o[0])?' sel':'')+'" onclick="pickConsent(\''+o[0]+'\')"><span class="ic">'+o[1]+'</span><span>'+o[2]+'</span></button>').join('')+'</div>'+
+  '<p class="small" style="margin-top:18px">ל-Arbox אין חיבור חי לחשבון מתאמן, אז אחרי האישור תדביק את ההיסטוריה מהאפליקציה ואנחנו ננתח אותה. אפשר לבטל בכל רגע.</p>'}
+ $('qBody').innerHTML=h;
+ $('qFoot').innerHTML=(q.type==='multi'||q.type==='body'||q.type==='arbox')
+  ?'<button class="pill" onclick="nextQ()">'+(q.type==='arbox'?'אני מאשר, בנה לי תוכנית':'המשך')+'</button>':'';
+ window.scrollTo(0,0)}
+function pick(k,v,multi){if(k==='sessions'||k==='sleep'||k==='protein')v=+v;
+ if(multi){A[k]=A[k]||[];const i=A[k].indexOf(v);i>=0?A[k].splice(i,1):A[k].push(v);renderQ()}
+ else{A[k]=v;renderQ();setTimeout(nextQ,260)}}
+function pickConsent(v){const i=A.consent.indexOf(v);i>=0?A.consent.splice(i,1):A.consent.push(v);renderQ()}
+function prevQ(){if(qi===0){show('gmail');return}qi--;renderQ()}
+function nextQ(){const q=Q[qi];
+ if(q.type==='body'){A.age=+$('qAge').value||null;A.height=+$('qHeight').value||null;
+  A.weight=+$('qWeight').value||0;A.target=+$('qTarget').value||null;
+  A.muscle=+$('qMuscle').value||null;A.fat=+$('qFat').value||null;
+  if(!A.weight){$('errBody').textContent='צריך משקל כדי לבנות תוכנית.';return}}
+ if(qi<Q.length-1){qi++;renderQ()}else finish()}
+function numbers(p){const prot=Math.round((p.target||p.weight)*2.2/5)*5;
+ const sessions=p.goal==='recomp'?Math.max(3,p.sessions||3):(p.sessions||3);
+ const rate=p.goal==='lose'?0.7:p.goal==='recomp'?0.4:0.25;
+ const kg=p.weight*rate/100,deficit=Math.round(kg*7700/7/50)*50;
+ return{prot,sessions,rate,kg,deficit}}
+function finish(){S.profile={...A,at:today()};
+ if(!S.body.length)S.body.push({date:today(),weight:A.weight,muscle:A.muscle,fat:A.fat});save();
+ show('building');let pct=0;const msgs=['מנתח את המטרה שלך…','מחשב חלבון וקצב ירידה…','מסדר את שבוע האימונים…','בונה את התוכנית שלך…'];
+ const iv=setInterval(()=>{pct+=4;if(pct>=100){pct=100;clearInterval(iv);setTimeout(showPlan,350)}
+  $('ringPct').textContent=pct+'%';$('ring').style.background='conic-gradient(var(--blue) '+(pct*3.6)+'deg,var(--sky) 0deg)';
+  $('buildTxt').textContent=msgs[Math.min(3,Math.floor(pct/28))]},70)}
+function planLines(p){const N=numbers(p);return N}
+function showPlan(){const p=S.profile,N=numbers(p);show('planReady');
+ $('planTitle').textContent=p.name+', הנה המספרים שלך';
+ $('planLead').textContent={recomp:'להוריד משקל ולהגדיל שריר, גם וגם.',lose:'להוריד משקל ולשמור על השריר.',gain:'להגדיל שריר וכוח.',perf:'להיות חזק יותר.'}[p.goal];
+ $('planNumbers').innerHTML=
+ '<div class="planline"><span>אימונים בשבוע</span><b>'+N.sessions+'</b></div>'+
+ '<div class="planline"><span>חלבון ביום</span><b>'+N.prot+' גרם</b></div>'+
+ '<div class="planline"><span>קצב משקל</span><b>'+N.kg.toFixed(2)+' ק״ג בשבוע</b></div>'+
+ '<div class="planline"><span>גירעון ביום</span><b>'+N.deficit+' קק״ל</b></div>'+
+ '<div class="planline"><span>שינה בלילה</span><b>7 עד 9 שעות</b></div>'+
+ '<div class="planline"><span>מדידה</span><b>פעם בשבוע</b></div>'}
+function enterApp(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+ $('app').classList.remove('hidden');$('tabs').classList.add('on');render()}
+function tab(id,btn){['home','train','body','sleep','more'].forEach(t=>$('tab-'+t).classList.toggle('on',t===id));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===btn));window.scrollTo(0,0)}
-function weekCount(){const now=new Date(),day=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-day);
+function weekCount(){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
  const from=mon.toISOString().slice(0,10);
  return S.workouts.filter(w=>w.date>=from).length+S.arbox.filter(w=>w.date>=from).length}
-function planNumbers(p){const prot=proteinTarget(p);
- const sessions=p.goal==='recomp'?Math.max(3,p.days):p.days;
- const rate=p.goal==='lose'?0.7:p.goal==='recomp'?0.4:0.25;
- const kgWeek=p.weight*rate/100;const deficit=Math.round(kgWeek*7700/7/50)*50;
- return{prot,sessions,rate,kgWeek,deficit,sleepNeed:p.shifts>0?'7.5 עד 9':'7 עד 9'}}
-function render(){const p=S.profile;if(!p)return;const N=planNumbers(p);
- const last=S.body[S.body.length-1]||{},first=S.body[0]||{};
- const day=S.days[today()]||{protein:0,sleep:null};
- $('hello').textContent='האינדיקציות של '+p.name;
- const goalTxt={recomp:'להוריד משקל ולהגדיל שריר גם וגם',lose:'להוריד משקל ושומן',gain:'להגדיל שריר וכוח',perf:'ביצועים וכוח מרבי'}[p.goal];
- $('verdict').textContent='המטרה: '+goalTxt+'. התוכנית: '+N.sessions+' אימוני כוח בשבוע, '+N.prot+' גרם חלבון ביום, ירידה של כ-'+N.kgWeek.toFixed(2)+' ק״ג בשבוע.';
- $('nextStep').innerHTML='<b>הצעד הבא:</b> '+(S.arbox.length?'היסטוריית Arbox בפנים ('+S.arbox.length+' אימונים), התוכנית מבוססת עליה.':'אישור Arbox נשמר, ממתין לייבוא הנתונים בלשונית Arbox ונתונים.');
- $('wNow').textContent=last.weight||p.weight;
- $('wDelta').textContent=p.target?('יעד '+p.target+' ק״ג, נשארו '+Math.max(0,((last.weight||p.weight)-p.target)).toFixed(1)+' ק״ג'):'לא הוגדר משקל יעד';
- if(p.target&&first.weight&&first.weight!==p.target)$('wBar').style.width=Math.min(100,Math.max(0,(first.weight-(last.weight||p.weight))/(first.weight-p.target)*100))+'%';
- $('mNow').textContent=last.muscle||'—';
- $('mDelta').textContent=last.muscle?(first.muscle&&S.body.length>1?('שינוי מהמדידה הראשונה: '+(last.muscle-first.muscle).toFixed(1)+' ק״ג'):'מדידה ראשונה, הבאה תראה התקדמות'):'הוסף מדידה ראשונה בלשונית גוף';
- const wk=weekCount();$('wkCount').textContent=wk;$('wkGoal').textContent='יעד שבועי: '+N.sessions+' אימונים';
- $('wkBar').style.width=Math.min(100,wk/N.sessions*100)+'%';
- $('pNow').textContent=day.protein;$('pGoal').textContent='יעד היום: '+N.prot+' גרם חלבון';
- $('pBar').style.width=Math.min(100,day.protein/N.prot*100)+'%';
- $('sNow').textContent=day.sleep||'—';$('sNote').textContent='יעד: '+N.sleepNeed+' שעות'+(p.shifts?' (יש משמרות, שינה היא חלק מהתוכנית)':'');
- let score=Math.min(40,wk/N.sessions*40)+Math.min(30,day.protein/N.prot*30)+(day.sleep?Math.min(20,day.sleep/8*20):10)+(S.body.length>1?10:5);
- $('score').textContent=Math.round(score);$('scoreNote').textContent='מתוך 100: אימונים, חלבון, שינה ומדידות';
- $('weekPlan').innerHTML='<table><tr><th>מה</th><th>כמה</th><th>למה</th></tr>'+
- '<tr><td>אימוני כוח</td><td>'+N.sessions+' בשבוע</td><td>גירוי שריר חוזר לרקומפוזיציה</td></tr>'+
- '<tr><td>חלבון</td><td>'+N.prot+' גרם ביום</td><td>שמירה ובניית שריר בירידת משקל</td></tr>'+
- '<tr><td>קצב משקל</td><td>כ-'+N.kgWeek.toFixed(2)+' ק״ג בשבוע</td><td>'+N.rate+'% ממשקל הגוף, קצב ששומר שריר</td></tr>'+
- '<tr><td>שינה</td><td>'+N.sleepNeed+' שעות</td><td>התאוששות וביצועים</td></tr>'+
- '<tr><td>שקילה ומדידה</td><td>פעם בשבוע, אותו בוקר</td><td>מגמה אמיתית, לא רעש יומי</td></tr></table>';
- const good=[],bad=[];
- if(wk>=N.sessions)good.push('עמדת ביעד האימונים השבוע');else bad.push('חסרים '+(N.sessions-wk)+' אימונים השבוע');
- if(day.protein>=N.prot*0.9)good.push('חלבון כמעט ביעד היום');else bad.push('חלבון היום נמוך מהיעד ב-'+(N.prot-day.protein)+' גרם');
- if(S.arbox.length)good.push('נתוני Arbox בפנים ומנותחים');else bad.push('עדיין לא יובאה היסטוריית Arbox');
- if(S.body.length>1)good.push('יש מגמת מדידות');else bad.push('צריך מדידה שנייה כדי לראות התקדמות');
- $('goodBad').innerHTML='<p class="good"><b>טוב:</b> '+(good.join(' · ')||'מתחילים')+'</p><p class="warn"><b>לשפר:</b> '+(bad.join(' · ')||'אין, ממשיכים ככה')+'</p>';
- $('planBody').innerHTML=
- '<p><b>אימונים:</b> '+N.sessions+' אימוני כוח בשבוע, כל קבוצת שריר לפחות פעמיים בשבוע, 10 עד 20 סטים קשים לקבוצת שריר בשבוע, התקדמות הדרגתית במשקל או חזרות בכל שבוע.</p>'+
- '<p><b>חלבון:</b> '+N.prot+' גרם ביום, כ-2.2 גרם לק״ג ממשקל היעד, מחולק ל-3 עד 5 ארוחות של 40 עד 60 גרם.</p>'+
- '<p><b>אנרגיה:</b> גירעון של כ-'+N.deficit+' קק״ל ביום לירידה של כ-'+N.kgWeek.toFixed(2)+' ק״ג בשבוע ('+N.rate+'% ממשקל הגוף), קצב שמאפשר להוריד שומן ולשמור ואף לבנות שריר.</p>'+
- '<p><b>שינה והתאוששות:</b> '+N.sleepNeed+' שעות, יום מנוחה בין אימוני כוח כבדים לאותה קבוצת שריר.</p>'+
- '<p><b>Arbox:</b> האימון עצמו של המכון, התוכנית שולטת בבחירות סביבו: '+N.sessions+' פעמים בשבוע, סוגי אימון שמכסים דחיפה, משיכה ורגליים, בלי שלושה ימים כבדים ברצף.</p>'+
- (p.injury?'<p class="warn"><b>מגבלה שציינת:</b> '+p.injury+'. עבוד בטווח ללא כאב והתייעץ עם איש מקצוע אם כואב.</p>':'')+
- '<p class="src">מקורות: ISSN Position Stand על חלבון, 1.4 עד 2.0 גרם/ק״ג ועד 2.2 בירידת משקל <a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8">jissn.biomedcentral.com</a> · ACSM על אימוני התנגדות <a href="https://www.acsm.org">acsm.org</a> · Schoenfeld על נפח שבועי <a href="https://pubmed.ncbi.nlm.nih.gov/27433992/">pubmed.ncbi.nlm.nih.gov</a> · CDC על שינה 7 שעות ומעלה <a href="https://www.cdc.gov/sleep/about/index.html">cdc.gov</a></p>';
- $('arboxStatus').textContent=S.arbox.length?('נתוני Arbox בפנים, באישורך: '+S.arbox.length+' אימונים מנותחים.'):'אישור Arbox נשמר, ממתין לייבוא הנתונים.';
+function render(){const p=S.profile;if(!p)return;const N=numbers(p);
+ const last=S.body[S.body.length-1]||{},first=S.body[0]||{},day=S.days[today()]||{protein:0,sleep:null};
+ $('hello').textContent='היום שלך, '+p.name;
+ $('verdict').textContent=N.sessions+' אימונים השבוע · '+N.prot+' גרם חלבון היום · '+(S.arbox.length?'היסטוריית Arbox מנותחת':'חבר את Arbox כדי לנתח את העבר');
+ $('mWeight').textContent=last.weight||p.weight;
+ $('mWeightSub').textContent=p.target?('יעד '+p.target+' · נשארו '+Math.max(0,(last.weight||p.weight)-p.target).toFixed(1)+' ק״ג'):'';
+ $('mMuscle').textContent=last.muscle||'—';
+ $('mMuscleSub').textContent=last.muscle&&first.muscle&&S.body.length>1?('שינוי '+(last.muscle-first.muscle).toFixed(1)+' ק״ג'):'הוסף מדידה במעקב גוף';
+ const wk=weekCount();$('mWeek').textContent=wk+'/'+N.sessions;
+ $('mWeekBar').style.width=Math.min(100,wk/N.sessions*100)+'%';
+ $('mProtein').textContent=day.protein+'/'+N.prot;
+ $('mProteinBar').style.width=Math.min(100,day.protein/N.prot*100)+'%';
+ $('weekPlan').innerHTML=
+ '<div class="planline"><span>אימוני כוח</span><b>'+N.sessions+' השבוע</b></div>'+
+ '<div class="planline"><span>חלבון</span><b>'+N.prot+' גרם ביום</b></div>'+
+ '<div class="planline"><span>שינה</span><b>7 עד 9 שעות</b></div>'+
+ '<div class="planline"><span>מדידה</span><b>פעם אחת השבוע</b></div>';
  const kinds={};[...S.workouts,...S.arbox].forEach(w=>{const k=(w.title||'אימון').split(' ').slice(0,2).join(' ');kinds[k]=(kinds[k]||0)+1});
- $('analysis').innerHTML='<p>סך אימונים מתועדים: <b>'+(S.workouts.length+S.arbox.length)+'</b> · השבוע: <b>'+wk+'</b> מתוך '+N.sessions+'</p>'+
+ $('analysis').innerHTML='<p>סך הכול <b>'+(S.workouts.length+S.arbox.length)+'</b> אימונים מתועדים · השבוע <b>'+wk+'</b> מתוך '+N.sessions+'</p>'+
  Object.entries(kinds).map(([k,v])=>'<span class="chip">'+k+': '+v+'</span>').join('')+
- '<p class="small">ניתוח חודשי ושנתי מתמלא ככל שמצטברת היסטוריה מ-Arbox ומהיומן.</p>';
+ '<p class="small">ניתוח שבועי, חודשי ושנתי מתמלא ככל שמצטברת היסטוריה.</p>';
+ $('arboxStatus').textContent=S.arbox.length?('נתוני Arbox בפנים, באישורך: '+S.arbox.length+' אימונים.'):'אישור Arbox נשמר. הדבק היסטוריה כדי לנתח את כל מה שעשית עד היום.';
  $('bodyList').innerHTML='<table><tr><th>תאריך</th><th>משקל</th><th>שריר</th><th>שומן</th></tr>'+
  S.body.slice().reverse().map(b=>'<tr><td>'+b.date+'</td><td>'+(b.weight||'—')+'</td><td>'+(b.muscle||'—')+'</td><td>'+(b.fat||'—')+'</td></tr>').join('')+'</table>';
+ $('sleepOut').innerHTML=day.sleep?'<p>ישנת הלילה <b>'+day.sleep+'</b> שעות. היעד 7 עד 9.</p>':'';
  drawChart()}
-function drawChart(){const c=$('chart');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,920,300);
- x.strokeStyle='#d3e2f2';for(let i=1;i<5;i++){x.beginPath();x.moveTo(40,i*60);x.lineTo(900,i*60);x.stroke()}
- const line=(key,color)=>{const pts=S.body.filter(b=>b[key]);if(pts.length<2)return;
-  const vals=pts.map(b=>b[key]),mn=Math.min(...vals)-1,mx=Math.max(...vals)+1;
-  x.strokeStyle=color;x.lineWidth=4;x.beginPath();
-  pts.forEach((b,i)=>{const px=60+i*(820/(pts.length-1)),py=260-(b[key]-mn)/(mx-mn)*220;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()};
- line('weight','#0047ab');line('muscle','#0a7d4f');
- x.fillStyle='#0047ab';x.font='bold 20px system-ui';x.fillText('משקל',60,32);
- x.fillStyle='#0a7d4f';x.fillText('מסת שריר',160,32)}
-function dictate(){const R=window.webkitSpeechRecognition||window.SpeechRecognition;
- if(!R){alert('הקלטה קולית לא נתמכת בדפדפן הזה, הקלד או הדבק את האימון.');return}
+function drawChart(){const c=$('chart');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,900,300);
+ const data=S.body.filter(b=>b.weight);if(data.length<2){x.fillStyle='#617b9c';x.font='28px system-ui';
+  x.fillText('מדידה נוספת ותראה כאן את ההתקדמות',180,155);return}
+ const ws=data.map(b=>b.weight),min=Math.min(...ws)-2,max=Math.max(...ws)+2;
+ x.strokeStyle='#0047ab';x.lineWidth=6;x.beginPath();
+ data.forEach((b,i)=>{const px=60+i*(780/(data.length-1)),py=260-(b.weight-min)/(max-min)*210;
+  i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ x.fillStyle='#0047ab';data.forEach((b,i)=>{const px=60+i*(780/(data.length-1)),py=260-(b.weight-min)/(max-min)*210;
+  x.beginPath();x.arc(px,py,9,0,7);x.fill()})}
+function dictate(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert('ההקלטה לא נתמכת בדפדפן הזה. כתוב מה עשית.');return}
  const r=new R();r.lang='he-IL';r.onresult=e=>{$('voiceText').value=e.results[0][0].transcript};r.start()}
 function logWorkout(){const t=$('voiceText').value.trim();if(!t)return;
- let volume=0;[...t.matchAll(/(\d+(?:\.\d+)?)\s*(?:קילו|ק״ג|kg)?\s*(?:x|×)?\s*(\d+)?\s*(?:חזרות)?/g)]
- .forEach(m=>{if(m[2])volume+=+m[1]*+m[2]});
- const prev=S.workouts.length?Math.max(...S.workouts.map(w=>w.volume||0)):0;
- S.workouts.push({date:today(),title:t.slice(0,60),text:t,volume});save();render();
- $('workoutOut').innerHTML='<p class="good"><b>נשמר ונותח.</b> נפח משוער: '+volume+' ק״ג'+(volume>prev&&prev?' · שיא נפח חדש!':'')+'</p>'}
+ const nums=[...t.matchAll(/(\d+(?:\.\d+)?)/g)].map(m=>+m[1]);
+ const volume=nums.length>=2?nums[0]*nums[1]:0;
+ S.workouts.push({date:today(),title:t.slice(0,40),text:t,volume});save();render();
+ $('workoutOut').innerHTML='<p>נשמר. '+(volume?'נפח מחושב: <b>'+volume+'</b> ק״ג.':'')+' ניתוח אימון עודכן.</p>';
+ $('voiceText').value=''}
 function saveBody(){const b={date:$('bDate').value||today(),weight:+$('bWeight').value||null,
  muscle:+$('bMuscle').value||null,fat:+$('bFat').value||null};
- const f=$('bPhoto').files[0];
- const done=()=>{S.body.push(b);S.body.sort((a,c)=>a.date<c.date?-1:1);save();render();alert('המדידה נשמרה.')};
- if(f){const r=new FileReader();r.onload=()=>{b.photo=r.result;done()};r.readAsDataURL(f)}else done()}
-function saveDay(){const d=S.days[today()]||{protein:0,sleep:null};
- d.protein+=(+$('addP').value||0);if($('addS').value)d.sleep=+$('addS').value;
- S.days[today()]=d;save();render();tab('home',document.querySelector('nav button'))}
+ if(!b.weight&&!b.muscle){alert('הזן משקל או מסת שריר.');return}
+ S.body.push(b);S.body.sort((a,b)=>a.date.localeCompare(b.date));save();render();alert('המדידה נשמרה.')}
+function day(){S.days[today()]=S.days[today()]||{protein:0,sleep:null};return S.days[today()]}
+function saveProtein(){day().protein+=+$('addP').value||0;save();render();$('addP').value=''}
+function saveSleep(){day().sleep=+$('addS').value||null;save();render()}
+function importArbox(){let n=0;$('arboxImport').value.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+ const m=l.match(/(\d{4}-\d{2}-\d{2})/);
+ S.arbox.push({date:m?m[1]:today(),title:l.replace(/\d{4}-\d{2}-\d{2}/,'').trim()||'אימון Arbox'});n++});
+ save();render();alert('יובאו '+n+' אימונים מ-Arbox ונותחו.')}
 function exportData(){const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
- a.download='strength-body-backup.json';a.click()}
-function resetAll(){if(confirm('להתחיל שאלון מחדש? הנתונים יימחקו מהדפדפן.')){
- localStorage.removeItem(KEY);location.reload()}}
-if(S.profile)showApp();else dots(1);
+ a.download='מעקב-אימון-גיבוי.json';a.click()}
+function resetAll(){if(confirm('להתחיל את השאלון מחדש?')){localStorage.removeItem(KEY);localStorage.removeItem(OLD);location.reload()}}
+if(S.profile&&S.profile.name){enterApp()}else{show('hook')}
 </script></body></html>
